@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تسجيل الدخول - C Nour Tamer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-0: #10080e;
+      --bg-1: #10080e;
+      --card: #200f1c;
+      --card-2: #261222;
+      --line: #2e1426;
+      --field: #12070f;
+      --pink: #f28ab3;
+      --pink-2: #ec6a9c;
+      --pink-deep: #c94f80;
+      --pink-glow: rgba(242, 138, 179, 0.28);
+      --text-0: #f8eef2;
+      --text-1: #d9b9c8;
+      --text-2: #8a6a7a;
+      --green: #7ee3ac;
+      --green-bg: rgba(126, 227, 172, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: var(--bg-0);
+      color: var(--text-0);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 18px;
+    }
+
+    /* ================= LOGIN ================= */
+    .login-wrap {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .mark {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-1);
+      box-shadow:
+        0 0 0 1.5px var(--pink-glow),
+        0 0 28px var(--pink-glow),
+        0 0 60px rgba(201, 79, 128, 0.22);
+      margin-bottom: 18px;
+      overflow: hidden;
+      padding: 2px;
+      position: relative;
+    }
+
+    .mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .brand-name {
+      font-size: 25px;
+      font-weight: 800;
+      margin: 0 0 6px;
+      background: linear-gradient(90deg, #ffd6e8, var(--pink) 55%, #ffc2dd);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.3px;
+    }
+
+    .brand-tag {
+      font-size: 13px;
+      color: var(--text-2);
+      margin: 0 0 26px;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    .login-card {
+      width: 100%;
+      background: linear-gradient(180deg, var(--card), var(--card-2));
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 30px 26px;
+      box-shadow:
+        0 24px 60px -20px rgba(0, 0, 0, 0.85),
+        0 0 35px rgba(242, 138, 179, 0.08);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    .login-card h1 {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0 0 22px;
+      color: var(--text-0);
+      text-align: center;
+    }
+
+    .alert-error {
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.32);
+      color: #fca5a5;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      margin-bottom: 18px;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      animation: fadeIn .25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-1);
+      margin-bottom: 8px;
+    }
+
+    .field-wrap {
+      margin-bottom: 16px;
+    }
+
+    .input-shell {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    input {
+      width: 100%;
+      background: var(--field);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 13px 42px 13px 14px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text-0);
+      outline: none;
+      transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+    }
+
+    input::placeholder {
+      color: #6b4c5c;
+    }
+
+    input:focus {
+      border-color: var(--pink);
+      box-shadow: 0 0 0 3px var(--pink-glow);
+      background: rgba(24, 10, 18, 0.95);
+    }
+
+    .input-icon {
+      position: absolute;
+      right: 14px;
+      color: var(--text-2);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color .2s ease;
+    }
+
+    .input-shell:focus-within .input-icon {
+      color: var(--pink);
+    }
+
+    .toggle-eye {
+      position: absolute;
+      left: 13px;
+      background: none;
+      border: none;
+      color: var(--text-2);
+      cursor: pointer;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      transition: color .15s ease;
+    }
+
+    .toggle-eye:hover {
+      color: var(--text-0);
+    }
+
+    .forgot {
+      text-align: right;
+      font-size: 12.5px;
+      color: var(--pink);
+      margin: -4px 0 18px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: color .15s;
+    }
+
+    .forgot:hover {
+      text-decoration: underline;
+      color: #ffd6e8;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      color: #3a1428;
+      cursor: pointer;
+      background: linear-gradient(90deg, var(--pink-2), var(--pink) 60%, #ffc2dd);
+      background-size: 160% 100%;
+      background-position: 0 0;
+      box-shadow: 0 10px 24px -10px var(--pink-glow);
+      transition: background-position .35s ease, transform .15s ease, box-shadow .2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-position: 100% 0;
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px -8px var(--pink-glow);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 20px 0;
+      color: var(--text-2);
+      font-size: 12px;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .btn-secondary-action {
+      width: 100%;
+      padding: 13px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--field);
+      color: var(--text-1);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all .2s ease;
+    }
+
+    .btn-secondary-action:hover {
+      background: rgba(38, 17, 29, 0.85);
+      border-color: var(--pink);
+      color: var(--text-0);
+      transform: translateY(-1px);
+    }
+
+    .coach-notice {
+      margin-top: 20px;
+      font-size: 12px;
+      color: var(--text-2);
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    .coach-notice b {
+      color: var(--text-1);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="login-wrap">
+    <!-- Brand Logo Mark (Initials Monogram) -->
+    <div class="mark" style="background:linear-gradient(135deg,#c94f80,#f28ab3);">
+      <span style="font-size:32px;font-weight:900;color:#fff;letter-spacing:1px;">CN</span>
+    </div>
+    
+    <h2 class="brand-name">C Nour Tamer</h2>
+    <p class="brand-tag">المنصة الرياضية الخاصة للتدريب والمتابعة الفردية</p>
+
+    <div class="login-card">
+      <h1>تسجيل الدخول للمنصة</h1>
+
+      <div id="errorBox" class="alert-error">
+        <span>⚠️</span>
+        <span id="errorText"></span>
+      </div>
+
+      <form id="loginForm">
+        <div class="field-wrap">
+          <label for="username">اسم المستخدم</label>
+          <div class="input-shell">
+            <span class="input-icon">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </span>
+            <input type="text" id="username" required autocomplete="username" placeholder="أدخلي اسم المستخدم">
+          </div>
+        </div>
+
+        <div class="field-wrap">
+          <label for="password">كلمة المرور</label>
+          <div class="input-shell">
+            <span class="input-icon">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+            </span>
+            <input id="password" type="password" required autocomplete="current-password" placeholder="أدخلي كلمة المرور">
+            <button type="button" class="toggle-eye" id="togglePassBtn" onclick="togglePasswordVisibility()" title="إظهار / إخفاء كلمة المرور">
+              <svg id="eyeIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="forgot" onclick="forgotPassNotice()">نسيت كلمة المرور؟</div>
+
+        <button type="submit" id="submitBtn" class="btn-primary">
+          <span>تسجيل الدخول 🔥</span>
+        </button>
+      </form>
+
+      <div class="divider">أو</div>
+
+      <button type="button" class="btn-secondary-action" onclick="contactCoachNotice()">
+        <span>التواصل المباشر مع كابتن نور 💬</span>
+      </button>
+
+      <div class="coach-notice">
+        🔒 الحسابات تصدر وتدار فقط بواسطة <b>كابتن نور تامر</b> لضمان خصوصية المشتركات.
+      </div>
+    </div>
+  </div>
+
+  <!-- Supabase Cloud & DB Integration Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="db.js"></script>
+  <script>
+    const form = document.getElementById('loginForm');
+    const errorBox = document.getElementById('errorBox');
+    const errorText = document.getElementById('errorText');
+    const submitBtn = document.getElementById('submitBtn');
+    const passwordInput = document.getElementById('password');
+    const usernameInput = document.getElementById('username');
+    const eyeIcon = document.getElementById('eyeIcon');
+
+    function togglePasswordVisibility() {
+      if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        eyeIcon.innerHTML = '<path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a20.4 20.4 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 7 11 7a20.3 20.3 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/>';
+      } else {
+        passwordInput.type = 'password';
+        eyeIcon.innerHTML = '<path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/>';
+      }
+    }
+
+    function forgotPassNotice() {
+      showError('لإعادة تعيين كلمة المرور، يرجى التواصل مباشرة مع كابتن نور تامر لتحديث بياناتك.');
+    }
+
+    function contactCoachNotice() {
+      window.open('https://wa.me/?text=' + encodeURIComponent('مرحباً كابتن نور، أحتاج مساعدة في تسجيل الدخول لمنصتي الرياضية'), '_blank');
+    }
+
+    function showError(msg) {
+      errorText.textContent = msg;
+      errorBox.style.display = 'flex';
+    }
+
+    function hideError() {
+      errorBox.style.display = 'none';
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideError();
+
+      const u = usernameInput.value.trim();
+      const p = passwordInput.value.trim();
+
+      if (!u || !p) {
+        showError('برجاء كتابة اسم المستخدم وكلمة المرور');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span>⏳ جاري الدخول...</span>';
+
+      try {
+        const user = await DB.login(u, p);
+        if (user.role === 'admin' || user.status === 'admin') {
+          window.location.href = 'admin.html';
+        } else {
+          window.location.href = 'client-dashboard.html';
+        }
+      } catch (err) {
+        showError(err.message || 'اسم المستخدم أو كلمة المرور غير صحيحة');
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<span>تسجيل الدخول 🔥</span>';
+      }
+    });
+  </script>
+</body>
+
+</html>

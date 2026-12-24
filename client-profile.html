@@ -1,0 +1,2483 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ملف المشتركة — لوحة الإدارة — C Nour Tamer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --bg-0: #10080e;
+            --bg: #10080e;
+            --surface: #200f1c;
+            --surface-2: #261222;
+            --surface-3: #2f172a;
+            --border: #33162b;
+            --border-focus: rgba(242, 138, 179, 0.4);
+            --text: #f8eef2;
+            --text-muted: #d9b9c8;
+            --text-dim: #9a7686;
+            --accent: #ec6a9c;
+            --accent-hover: #c94f80;
+            --accent-2: #f28ab3;
+            --accent-soft: rgba(242, 138, 179, 0.12);
+            --accent-glow: rgba(242, 138, 179, 0.28);
+            --accent-gradient: linear-gradient(90deg, #ec6a9c, #f28ab3);
+            --btn-primary: linear-gradient(90deg, #ec6a9c, #f28ab3);
+            --field: #140a11;
+            --success: #7ee3ac;
+            --success-soft: rgba(126, 227, 172, 0.12);
+            --warning: #e5a440;
+            --warning-soft: rgba(229, 164, 64, 0.12);
+            --danger: #de575d;
+            --danger-soft: rgba(222, 87, 93, 0.12);
+            --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.35);
+            --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Tajawal', sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 24px 20px 60px;
+        }
+
+        /* Crumb / Top Bar */
+        .crumb-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 22px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .back-btn {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-family: inherit;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            color: var(--text);
+            border-color: rgba(255, 255, 255, 0.15);
+            background: var(--surface-2);
+        }
+
+        .copy-btn {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            color: var(--accent-2);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-family: inherit;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .copy-btn:hover {
+            background: var(--accent-soft);
+            border-color: rgba(196, 95, 133, 0.3);
+        }
+
+        /* Profile Band Header */
+        .profile-band {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-sm);
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .pb-left {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .pb-avatar {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: var(--accent-soft);
+            color: var(--accent-2);
+            border: 1.5px solid rgba(196, 95, 133, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 24px;
+            box-shadow: 0 0 16px var(--accent-glow);
+            flex-shrink: 0;
+        }
+
+        .pb-name {
+            font-size: 20px;
+            font-weight: 900;
+            color: var(--text);
+            letter-spacing: -0.3px;
+        }
+
+        .pb-meta {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 4px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .pb-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* Badges */
+        .badge {
+            font-size: 11px;
+            padding: 4px 10px;
+            border-radius: 100px;
+            font-weight: 600;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .badge.on, .badge-status-active {
+            background: var(--success-soft);
+            color: var(--success);
+            border: 1px solid rgba(62, 201, 131, 0.2);
+        }
+
+        .badge.suspended, .badge-status-suspended {
+            background: var(--warning-soft);
+            color: var(--warning);
+            border: 1px solid rgba(229, 164, 64, 0.2);
+        }
+
+        .badge.beginner {
+            background: var(--success-soft);
+            color: var(--success);
+            border: 1px solid rgba(62, 201, 131, 0.2);
+        }
+
+        .badge.mid {
+            background: var(--warning-soft);
+            color: var(--warning);
+            border: 1px solid rgba(229, 164, 64, 0.2);
+        }
+
+        .badge.advanced {
+            background: var(--danger-soft);
+            color: var(--danger);
+            border: 1px solid rgba(222, 87, 93, 0.2);
+        }
+
+        /* Pill Action Buttons */
+        .pill-btn {
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 500;
+            padding: 8px 14px;
+            font-family: inherit;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid var(--border);
+            background: var(--surface-2);
+            color: var(--text-muted);
+            transition: all 0.2s ease;
+        }
+
+        .pill-btn:hover {
+            background: var(--surface-3);
+            color: var(--text);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .pill-btn.danger:hover {
+            background: var(--danger-soft);
+            color: var(--danger);
+            border-color: rgba(222, 87, 93, 0.35);
+        }
+
+        .pill-btn.active-restore {
+            background: var(--accent-gradient);
+            color: #fff;
+            border-color: transparent;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 6px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 5px;
+            margin-bottom: 22px;
+            overflow-x: auto;
+        }
+
+        .tab {
+            padding: 10px 18px;
+            font-size: 13px;
+            font-weight: 500;
+            border-radius: 9px;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            border: none;
+            background: transparent;
+            font-family: inherit;
+        }
+
+        .tab:hover {
+            color: var(--text);
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .tab.active {
+            background: var(--accent-gradient);
+            color: #fff;
+            font-weight: 700;
+            box-shadow: 0 2px 8px var(--accent-glow);
+        }
+
+        /* Section Cards & Form Fields */
+        .section-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 22px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .section-title {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text);
+        }
+
+        .section-title i {
+            color: var(--accent-2);
+            font-size: 18px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+
+        .grid-5 {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 14px;
+        }
+
+        @media (max-width: 960px) {
+            .grid-4, .grid-5 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .grid-4, .grid-5 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .field-label {
+            font-size: 11.5px;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .form-control {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 10px 14px;
+            font-size: 13px;
+            color: var(--text);
+            font-family: inherit;
+            outline: none;
+            transition: all 0.2s ease;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .form-control:focus {
+            border-color: var(--border-focus);
+            box-shadow: 0 0 0 2px var(--accent-soft);
+        }
+
+        .pw-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 4px 12px;
+            transition: all 0.2s ease;
+        }
+
+        .pw-box:focus-within {
+            border-color: var(--border-focus);
+            box-shadow: 0 0 0 2px var(--accent-soft);
+        }
+
+        .pw-input {
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--text);
+            font-size: 13px;
+            font-family: inherit;
+            width: 100%;
+            padding: 6px 0;
+        }
+
+        .pw-icons {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .pw-icons i {
+            color: var(--text-dim);
+            cursor: pointer;
+            font-size: 15px;
+            transition: color 0.2s ease;
+        }
+
+        .pw-icons i:hover {
+            color: var(--accent-2);
+        }
+
+        /* Secret Coach Notes (تصميم هادئ وفاخر باللمسة الوردية الترابية والذهبية) */
+        .secret {
+            background: linear-gradient(135deg, rgba(35, 27, 44, 0.75), rgba(25, 20, 32, 0.85));
+            border: 1px solid rgba(196, 95, 133, 0.22);
+            border-right: 4px solid var(--accent);
+            border-radius: 16px;
+            padding: 20px 22px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .secret .section-title {
+            color: #E8C8A5; /* لمسة ذهبية ناعمة للسرية والأناقة */
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .secret .section-title i {
+            color: #E8C8A5;
+        }
+
+        .secret-textarea {
+            width: 100%;
+            background: rgba(18, 16, 23, 0.6);
+            border: 1px solid rgba(196, 95, 133, 0.25);
+            border-radius: 10px;
+            padding: 12px 14px;
+            color: #F4EFF7;
+            font-family: inherit;
+            font-size: 13px;
+            line-height: 1.6;
+            resize: vertical;
+            transition: all 0.2s ease;
+            box-sizing: border-box;
+        }
+
+        .secret-textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: rgba(18, 16, 23, 0.85);
+        }
+
+        /* Workouts & Cards */
+        .workout-manage-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 18px 20px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .exercise-mini-row {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 14px;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 13px;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table.measure-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        table.measure-table th {
+            background: var(--surface-2);
+            padding: 12px;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border);
+            font-weight: 600;
+        }
+
+        table.measure-table td {
+            padding: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            color: var(--text);
+        }
+
+        .btn-primary {
+            background: var(--accent-gradient);
+            color: #fff;
+            border: none;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 10px 18px;
+            font-family: inherit;
+            cursor: pointer;
+            box-shadow: 0 2px 8px var(--accent-glow);
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn-primary:hover {
+            filter: brightness(1.07);
+        }
+
+        .btn-sm {
+            padding: 6px 14px;
+            font-size: 12px;
+        }
+
+        /* Toast Notifications */
+        .toast-container {
+            position: fixed;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            pointer-events: none;
+        }
+
+        .toast {
+            background: #200f1c;
+            border: 1px solid rgba(242, 138, 179, 0.45);
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 999px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 20px rgba(242, 138, 179, 0.25);
+            font-size: 13.5px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: auto;
+            white-space: nowrap;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Interactive Package Selection Cards */
+        .package-selection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .sub-pkg-card {
+            background: rgba(26, 12, 23, 0.7);
+            border: 1.5px solid var(--border);
+            border-radius: 14px;
+            padding: 14px 16px;
+            cursor: pointer;
+            transition: all 0.22s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            user-select: none;
+        }
+
+        .sub-pkg-card:hover {
+            border-color: rgba(242, 138, 179, 0.45);
+            background: rgba(36, 17, 32, 0.9);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+        }
+
+        .sub-pkg-card.selected {
+            border-color: var(--accent-2) !important;
+            background: rgba(242, 138, 179, 0.12) !important;
+            box-shadow: 0 0 0 1px var(--accent-2), 0 6px 20px rgba(242, 138, 179, 0.25) !important;
+        }
+
+        .sub-pkg-card .card-radio-indicator {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 1.5px solid var(--border-focus);
+            background: rgba(16, 8, 14, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            font-size: 11px;
+            font-weight: 900;
+        }
+
+        .sub-pkg-card.selected .card-radio-indicator {
+            background: var(--accent-gradient);
+            border-color: var(--accent-2);
+            color: #fff;
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        .sub-pkg-card .card-pkg-name {
+            font-size: 13.5px;
+            font-weight: 800;
+            color: var(--text);
+            padding-left: 24px;
+            line-height: 1.35;
+        }
+
+        .sub-pkg-card .card-pkg-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 8px;
+            margin-top: auto;
+        }
+
+        .sub-pkg-card .card-pkg-price {
+            font-weight: 800;
+            color: var(--accent-2);
+            font-size: 13.5px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Top Navigation / Breadcrumb -->
+    <div class="container" style="padding-bottom:50px">
+        <div class="crumb-bar" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+                <button class="back-btn" onclick="window.location.href='admin.html'">
+                    <i class="ti ti-arrow-right"></i> العودة للوحة المشتركات
+                </button>
+                <button class="copy-btn" onclick="shareCredentials()">
+                    <i class="ti ti-key"></i> نسخ بيانات الدخول للعميلة
+                </button>
+            </div>
+            <div style="display:flex;gap:10px;align-items:center;">
+                <button type="button" class="btn btn-primary" onclick="submitClientForm()" style="padding:10px 22px;font-size:13.5px;font-weight:800;border-radius:12px;box-shadow:0 4px 18px var(--accent-glow);display:inline-flex;align-items:center;gap:8px;">
+                    <i class="ti ti-device-floppy"></i> حفظ التعديلات الآن
+                </button>
+            </div>
+        </div>
+
+        <!-- Profile Header Band -->
+        <div class="profile-band" id="profileHeader">
+            <div class="pb-left">
+                <div class="pb-avatar" id="clientAvatar">؟</div>
+                <div>
+                    <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;flex-wrap:wrap">
+                        <div class="pb-name" id="clientName">اسم العميلة</div>
+                        <span class="badge beginner" id="clientLevel">مبتدئة</span>
+                        <span id="clientStatusBadge" class="badge on">نشط</span>
+                        <span id="clientPackageBadge" class="badge" style="display:none;background:rgba(242,138,179,0.15);color:var(--accent-2);border:1px solid rgba(242,138,179,0.35);font-size:12px;font-weight:700;"></span>
+                    </div>
+                    <div class="pb-meta">
+                        <span>اسم المستخدم: <b style="color:var(--text)" id="clientUsername">user</b></span>
+                        <span style="margin:0 6px;color:var(--text-dim)">•</span>
+                        <span>الهدف: <b style="color:var(--text)" id="clientGoal">الهدف</b></span>
+                    </div>
+                </div>
+            </div>
+            <div class="pb-right">
+                <button id="btnToggleStatus" class="pill-btn" onclick="toggleCurrentClientStatus()">
+                    <i class="ti ti-player-pause"></i> <span>تعطيل الحساب</span>
+                </button>
+                <button class="pill-btn danger" onclick="deleteCurrentClient()">
+                    <i class="ti ti-trash"></i> <span>حذف الحساب</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="tabs">
+            <button type="button" class="tab active" id="tabBtnInfo" onclick="switchProfileTab('info')">
+                <i class="ti ti-clipboard-list"></i> البيانات الأساسية
+            </button>
+            <button type="button" class="tab" id="tabBtnWorkouts" onclick="switchProfileTab('workouts')">
+                <i class="ti ti-flame"></i> جدول التمارين
+            </button>
+            <button type="button" class="tab" id="tabBtnNutrition" onclick="switchProfileTab('nutrition')">
+                <i class="ti ti-apple"></i> التغذية والماكروز
+            </button>
+            <button type="button" class="tab" id="tabBtnMeasurements" onclick="switchProfileTab('measurements')">
+                <i class="ti ti-ruler-2"></i> سجل المقاسات
+            </button>
+            <button type="button" class="tab" id="tabBtnCheckins" onclick="switchProfileTab('checkins')">
+                <i class="ti ti-file-text"></i> تقارير المتابعة الأسبوعية
+            </button>
+        </div>
+
+        <!-- TAB 1: BASIC INFO & GOAL -->
+        <section id="tabInfo">
+            <form id="clientBasicForm" onsubmit="saveClientBasicInfo(event)">
+                <!-- Top Quick Save Bar -->
+                <div class="top-action-bar" style="background:linear-gradient(135deg, rgba(32,14,28,0.75), rgba(20,10,18,0.85));border:1px solid rgba(242,138,179,0.25);border-radius:14px;padding:12px 18px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;box-shadow:0 4px 20px rgba(0,0,0,0.35);">
+                    <div style="display:flex;align-items:center;gap:12px;">
+                        <div style="width:36px;height:36px;border-radius:10px;background:rgba(242,138,179,0.12);border:1px solid rgba(242,138,179,0.3);display:flex;align-items:center;justify-content:center;color:var(--accent-2);font-size:17px;">
+                            <i class="ti ti-edit"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight:800;font-size:14px;color:var(--text)">تعديل وتحديث بيانات المشتركة والاشتراك</div>
+                            <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px">يمكنكِ حفظ وتأكيد أي تعديل فورياً من هنا أو من أسفل الصفحة</div>
+                        </div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:10px;">
+                        <button type="button" class="btn btn-ghost btn-sm" onclick="window.location.href='admin.html'" style="padding:8px 16px;font-size:13px;">
+                            <i class="ti ti-arrow-right"></i> رجوع
+                        </button>
+                        <button type="submit" class="btn btn-primary btn-sm" style="padding:9px 24px;font-size:13.5px;font-weight:800;box-shadow:0 4px 16px var(--accent-glow);display:inline-flex;align-items:center;gap:6px;">
+                            <i class="ti ti-device-floppy"></i> حفظ التعديلات الآن
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Personal Info & Password Card -->
+                <div class="section-card">
+                    <div class="section-title"><i class="ti ti-user"></i> البيانات الشخصية وكلمة المرور</div>
+                    <div class="grid-4" style="margin-bottom:16px;">
+                        <div class="field">
+                            <label class="field-label" for="infoFullName">الاسم الكامل *</label>
+                            <input type="text" id="infoFullName" class="form-control" required>
+                        </div>
+                        <div class="field">
+                            <label class="field-label" for="infoUsername">اسم المستخدم *</label>
+                            <input type="text" id="infoUsername" class="form-control" required>
+                        </div>
+                        <div class="field">
+                            <label class="field-label" for="infoPhone">رقم الهاتف</label>
+                            <input type="text" id="infoPhone" class="form-control" placeholder="010XXXXXXXX">
+                        </div>
+                        <div class="field">
+                            <label class="field-label" for="infoPassword">كلمة المرور *</label>
+                            <div class="pw-box">
+                                <input type="password" id="infoPassword" class="pw-input" required>
+                                <span class="pw-icons">
+                                    <span id="pwToggleEye" onclick="togglePasswordVisibility()" title="إظهار / إخفاء كلمة المرور" style="cursor:pointer;display:inline-flex;align-items:center;"></span>
+                                    <span id="pwCopyBtn" onclick="copyPasswordToClipboard()" title="نسخ كلمة المرور" style="cursor:pointer;display:inline-flex;align-items:center;"></span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid-5">
+                        <div class="field">
+                            <label class="field-label" for="infoAge">العمر</label>
+                            <input type="number" id="infoAge" class="form-control">
+                        </div>
+                        <div class="field">
+                            <label class="field-label" for="infoHeight">الطول (سم)</label>
+                            <input type="number" id="infoHeight" class="form-control">
+                        </div>
+                        <div class="field">
+                            <label class="field-label" for="infoWeight">الوزن الحالي (كجم)</label>
+                            <input type="number" step="0.1" id="infoWeight" class="form-control">
+                        </div>
+                        <div class="field">
+                            <label class="field-label" for="infoLevel">المستوى</label>
+                            <select id="infoLevel" class="form-control">
+                                <option value="Beginner">🌱 مبتدئة</option>
+                                <option value="Intermediate">⚡ متوسطة</option>
+                                <option value="Advanced">🔥 متقدمة</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label class="field-label" for="infoWorkoutsCount">أيام التمرين أسبوعياً</label>
+                            <input type="number" id="infoWorkoutsCount" class="form-control" min="1" max="7" placeholder="3">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Package & Subscription Management Card -->
+                <div class="section-card" style="border-right: 4px solid var(--accent); position:relative; overflow:hidden; margin-bottom:16px;">
+                    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+                        <div class="section-title" style="margin-bottom:0">
+                            <i class="ti ti-gift"></i> باقة الاشتراك وفترة الخطة المعتمدة
+                        </div>
+                        <div id="subStatusBadgeWrapper">
+                            <span id="subStatusBadge" class="badge" style="font-size:12px;padding:4px 12px;border-radius:20px;">بدون باقة</span>
+                        </div>
+                    </div>
+
+                    <!-- Visual Summary Row -->
+                    <div id="subOverviewBox" style="background:rgba(16,8,14,0.6);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:18px;">
+                        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:12px;">
+                            <div>
+                                <div style="font-size:12px;color:var(--text-muted)">الباقة الحالية للمشتركة</div>
+                                <div style="font-size:17px;font-weight:800;color:var(--text);margin-top:2px;" id="subPackageTitle">غير محددة</div>
+                            </div>
+                            <div style="text-align:left;">
+                                <div style="font-size:12px;color:var(--text-muted)">حالة الصلاحية</div>
+                                <div style="font-size:16px;font-weight:700;color:var(--accent-2);margin-top:2px;" id="subDaysLeftText">متبقي - يوم</div>
+                            </div>
+                        </div>
+
+                        <!-- Progress Bar -->
+                        <div style="margin-bottom:6px;">
+                            <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-dim);margin-bottom:4px;">
+                                <span id="subStartText">البدء: -</span>
+                                <span id="subProgressPercent">٠٪</span>
+                                <span id="subEndText">الانتهاء: -</span>
+                            </div>
+                            <div style="width:100%;height:8px;background:rgba(255,255,255,0.06);border-radius:10px;overflow:hidden;">
+                                <div id="subProgressBar" style="height:100%;width:0%;background:var(--accent-gradient);border-radius:10px;transition:width 0.4s ease;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Package Selection Dropdown -->
+                    <div class="field" style="margin-bottom:16px;">
+                        <label class="field-label" for="clientSubPackageSelect" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                            <span><i class="ti ti-gift" style="color:var(--accent-2)"></i> باقة الاشتراك المعتمدة:</span>
+                            <span style="font-size:11.5px;color:var(--text-muted);font-weight:normal">يتم تطبيق السعر وتاريخ الانتهاء تلقائياً فور الاختيار</span>
+                        </label>
+                        <select id="clientSubPackageSelect" class="form-control" onchange="handleProfilePackageChange(this.value)" style="font-size:14px;font-weight:600;">
+                            <option value="">بدون باقة (حساب عادي بدون خطة مخصصة)</option>
+                        </select>
+                    </div>
+
+                    <!-- Subscription Details (Dates & Price) -->
+                    <div style="background:rgba(16,8,14,0.45);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:18px;">
+                        <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));gap:14px;">
+                            <div class="field">
+                                <label class="field-label" for="clientSubStartDate">
+                                    <i class="ti ti-calendar"></i> تاريخ بدء الخطة
+                                </label>
+                                <input type="date" id="clientSubStartDate" class="form-control" onchange="recalculateProfileSubDates()">
+                            </div>
+                            <div class="field">
+                                <label class="field-label" for="clientSubEndDate">
+                                    <i class="ti ti-calendar-event"></i> تاريخ انتهاء الخطة
+                                </label>
+                                <input type="date" id="clientSubEndDate" class="form-control">
+                            </div>
+                            <div class="field">
+                                <label class="field-label" for="clientSubPrice">
+                                    <i class="ti ti-cash"></i> السعر المعتمد (ج.م)
+                                </label>
+                                <input type="number" id="clientSubPrice" class="form-control" placeholder="1500">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+                        <button type="button" class="btn btn-primary btn-sm" onclick="saveProfileSubscription()" style="box-shadow:0 4px 14px var(--accent-glow);">
+                            <i class="ti ti-check"></i> حفظ بيانات الاشتراك
+                        </button>
+                        <button type="button" class="btn btn-ghost btn-sm" onclick="quickRenewSubscription(30)">
+                            <i class="ti ti-refresh"></i> تمديد ٣٠ يوماً (شهر)
+                        </button>
+                        <button type="button" class="btn btn-ghost btn-sm" onclick="quickRenewSubscription(90)">
+                            <i class="ti ti-refresh"></i> تمديد ٩٠ يوماً (٣ شهور)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Goals & Food Preferences Card -->
+                <div class="section-card">
+                    <div class="section-title"><i class="ti ti-target"></i> الهدف الرياضي وتفضيلات الطعام</div>
+                    <div class="field" style="margin-bottom:16px;">
+                        <label class="field-label" for="infoGoal">الهدف الرياضي للمشتركة</label>
+                        <input type="text" id="infoGoal" class="form-control" placeholder="مثال: خسارة دهون ونحت قوام (Fat Loss)">
+                    </div>
+                    <div class="field">
+                        <label class="field-label" for="infoFoodPreferences">تفضيلات وحساسيات الطعام</label>
+                        <input type="text" id="infoFoodPreferences" class="form-control" placeholder="تفضيلات الأكل، الممنوعات أو الحساسيات...">
+                    </div>
+                </div>
+
+                <!-- Secret Captain Notes -->
+                <div class="secret" style="margin-bottom:24px;">
+                    <div class="section-title"><i class="ti ti-lock"></i> ملاحظات الكابتن الخاصة والسرية (لا تراها العميلة)</div>
+                    <textarea id="infoCoachNotes" class="secret-textarea" rows="3" placeholder="ملاحظات المتابعة والتركيز العضلي، نقاط القوة والضعف..."></textarea>
+                </div>
+
+                <!-- Luxury Redesigned Bottom Action Bar -->
+                <div class="profile-action-bar" style="margin-top:24px;margin-bottom:20px;padding:16px 22px;background:linear-gradient(135deg, rgba(34,15,30,0.92), rgba(20,9,18,0.95));border:1px solid rgba(242,138,179,0.35);border-radius:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;box-shadow:0 8px 28px rgba(0,0,0,0.45);backdrop-filter:blur(14px);">
+                    <div style="display:flex;align-items:center;gap:12px;">
+                        <div style="width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg, rgba(242,138,179,0.2), rgba(236,30,99,0.1));border:1px solid rgba(242,138,179,0.3);display:flex;align-items:center;justify-content:center;color:var(--accent-2);font-size:20px;box-shadow:0 0 16px rgba(242,138,179,0.15);">
+                            <i class="ti ti-device-floppy"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight:800;font-size:15px;color:var(--text);display:flex;align-items:center;gap:8px;">
+                                تأكيد وحفظ كافة التعديلات
+                            </div>
+                            <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">يتم تحديث البيانات والاشتراك ومزامنتها فورياً مع السحابة</div>
+                        </div>
+                    </div>
+                    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+                        <button type="button" class="btn btn-ghost" onclick="window.location.href='admin.html'" style="padding:11px 20px;font-size:13.5px;border-radius:11px;">
+                            <i class="ti ti-arrow-right"></i> رجوع
+                        </button>
+                        <button type="submit" class="btn btn-primary" style="padding:12px 32px;font-size:14.5px;font-weight:800;border-radius:11px;box-shadow:0 4px 20px var(--accent-glow);display:inline-flex;align-items:center;gap:8px;">
+                            <i class="ti ti-device-floppy"></i> حفظ التعديلات الآن
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+
+        <!-- TAB 2: WORKOUTS -->
+        <section id="tabWorkouts" style="display:none">
+            <div class="crumb-bar" style="margin-bottom:16px">
+                <div>
+                    <h3 style="font-size:17px;font-weight:700;display:flex;align-items:center;gap:8px">
+                        <i class="ti ti-flame" style="color:var(--accent-2)"></i> أيام وجدول التمارين المخصص
+                    </h3>
+                    <p style="font-size:12px;color:var(--text-muted);margin-top:4px">إضافة وتعديل أيام التمارين وربط فيديوهات توضيحية لكل مستوى</p>
+                </div>
+                <button class="btn-primary btn-sm" onclick="openModal('addWorkoutModal')">
+                    <i class="ti ti-plus"></i> إضافة يوم تمرينة جديد
+                </button>
+            </div>
+
+            <div id="workoutsManageContainer"></div>
+        </section>
+
+        <!-- TAB 3: NUTRITION & MEAL PLAN -->
+        <section id="tabNutrition" style="display:none">
+            <div class="section-card" style="margin-bottom:20px">
+                <div class="section-title"><i class="ti ti-apple"></i> هدف السعرات والماكروز اليومي</div>
+                <form id="nutritionMacrosForm" onsubmit="saveClientMacros(event)">
+                    <div class="grid-5" style="margin-bottom:16px">
+                        <div class="field">
+                            <label class="field-label" for="macroCalories">السعرات (سعرة)</label>
+                            <input type="number" id="macroCalories" class="form-control" required>
+                        </div>
+                        <div class="field">
+                            <label class="field-label" for="macroProtein">البروتين (جرام)</label>
+                            <input type="number" id="macroProtein" class="form-control" required>
+                        </div>
+                        <div class="field">
+                            <label class="field-label" for="macroCarbs">الكربوهيدرات (جرام)</label>
+                            <input type="number" id="macroCarbs" class="form-control" required>
+                        </div>
+                        <div class="field">
+                            <label class="field-label" for="macroFats">الدهون (جرام)</label>
+                            <input type="number" id="macroFats" class="form-control" required>
+                        </div>
+                        <div class="field">
+                            <label class="field-label" for="macroWater">الماء (لتر)</label>
+                            <input type="number" step="0.1" id="macroWater" class="form-control">
+                        </div>
+                    </div>
+
+                    <div class="field" style="margin-bottom:18px">
+                        <label class="field-label" for="macroVitamins">💊 الفيتامينات والمكملات الغذائية الموصوفة</label>
+                        <textarea id="macroVitamins" class="form-control" rows="2" placeholder="أوميجا 3، فيتامين د3، كالسيوم..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-primary btn-sm">
+                        <i class="ti ti-device-floppy"></i> تحديث أهداف التغذية
+                    </button>
+                </form>
+            </div>
+
+            <!-- Meals Plan -->
+            <div class="crumb-bar" style="margin-bottom:16px">
+                <h3 style="font-size:17px;font-weight:700;display:flex;align-items:center;gap:8px">
+                    <i class="ti ti-meat" style="color:var(--accent-2)"></i> تفاصيل الوجبات المحددة
+                </h3>
+                <button class="btn-primary btn-sm" onclick="openModal('addMealModal')">
+                    <i class="ti ti-plus"></i> إضافة وجبة للخطة
+                </button>
+            </div>
+            <div id="mealsManageContainer"></div>
+        </section>
+
+        <!-- TAB 4: MEASUREMENTS (STANDARD + CUSTOM) -->
+        <section id="tabMeasurements" style="display:none">
+            <div class="crumb-bar" style="margin-bottom:16px">
+                <div>
+                    <h3 style="font-size:17px;font-weight:700;display:flex;align-items:center;gap:8px">
+                        <i class="ti ti-ruler-2" style="color:var(--accent-2)"></i> سجل قياسات المشتركة والمقاسات المخصصة
+                    </h3>
+                    <p style="font-size:12px;color:var(--text-muted);margin-top:4px">تتبع نزول الوزن والمقاسات الأساسية والإضافية (سمانة، بطن سفلية، إلخ)</p>
+                </div>
+                <button class="btn-primary btn-sm" onclick="openCoachAddMeasurementModal()">
+                    <i class="ti ti-plus"></i> إضافة قياس جديد
+                </button>
+            </div>
+            <div class="section-card" style="padding:16px">
+                <div class="table-responsive">
+                    <table class="measure-table">
+                        <thead>
+                            <tr>
+                                <th style="text-align:right">التاريخ</th>
+                                <th>الوزن (كجم)</th>
+                                <th>الخصر (سم)</th>
+                                <th>الأرداف (سم)</th>
+                                <th>الفخذ (سم)</th>
+                                <th>مقاسات إضافية</th>
+                                <th>تقرير InBody</th>
+                            </tr>
+                        </thead>
+                        <tbody id="measurementsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 5: CHECK-INS -->
+        <section id="tabCheckins" style="display:none">
+            <div class="crumb-bar" style="margin-bottom:16px">
+                <div>
+                    <h3 style="font-size:17px;font-weight:700;display:flex;align-items:center;gap:8px">
+                        <i class="ti ti-file-text" style="color:var(--accent-2)"></i> تقارير المتابعة الأسبوعية (Check-in)
+                    </h3>
+                    <p style="font-size:12px;color:var(--text-muted);margin-top:4px">تقييمات الالتزام ومستوى الطاقة والتحديات المرسلة من العميلة</p>
+                </div>
+            </div>
+            <div id="checkinsHistoryContainer"></div>
+        </section>
+    </div>
+
+    <!-- MODAL: ADD WORKOUT -->
+    <div class="modal-backdrop" id="addWorkoutModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 class="modal-title">💪 إضافة يوم تمرينة للعميلة</h3>
+                <button class="modal-close" onclick="closeModal('addWorkoutModal')">&times;</button>
+            </div>
+            <form onsubmit="handleCreateWorkout(event)">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>اليوم *</label>
+                        <select id="newWDay" class="form-control" required>
+                            <option value="السبت">السبت</option>
+                            <option value="الأحد">الأحد</option>
+                            <option value="الإثنين">الإثنين</option>
+                            <option value="الثلاثاء">الثلاثاء</option>
+                            <option value="الأربعاء">الأربعاء</option>
+                            <option value="الخميس">الخميس</option>
+                            <option value="الجمعة">الجمعة</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>عنوان التمرينة *</label>
+                        <input type="text" id="newWTitle" class="form-control" placeholder="مثال: أرجل وجلوتس - Lower Body Focus" required>
+                    </div>
+                    <div class="form-group">
+                        <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+                            <input type="checkbox" id="newWVisible" checked>
+                            <span>متاح للعميلة مباشرة الآن (غير مقفول)</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-ghost" onclick="closeModal('addWorkoutModal')">إلغاء</button>
+                    <button type="submit" class="btn btn-primary">إضافة اليوم</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: ADD EXERCISE TO WORKOUT (WITH MULTI-LEVEL VIDEO URLS) -->
+    <div class="modal-backdrop" id="addExerciseToWorkoutModal">
+        <div class="modal-box" style="max-width:620px">
+            <div class="modal-header">
+                <h3 class="modal-title">🏋️ إضافة حركة / تمرين لليوم</h3>
+                <button class="modal-close" onclick="closeModal('addExerciseToWorkoutModal')">&times;</button>
+            </div>
+            <form onsubmit="handleSaveExerciseToWorkout(event)">
+                <input type="hidden" id="targetWorkoutId">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>اسم التمرين *</label>
+                        <input type="text" id="exName" class="form-control" placeholder="مثال: Hip Thrust" required>
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                        <div class="form-group">
+                            <label>عدد المجموعات</label>
+                            <input type="number" id="exSets" class="form-control" value="3" required>
+                        </div>
+                        <div class="form-group">
+                            <label>التكرارات</label>
+                            <input type="text" id="exReps" class="form-control" value="10-12" required>
+                        </div>
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                        <div class="form-group">
+                            <label>الوزن المستهدف (كجم)</label>
+                            <input type="number" step="0.5" id="exWeight" class="form-control" placeholder="0">
+                        </div>
+                        <div class="form-group">
+                            <label>فترة الراحة (ثانية)</label>
+                            <input type="number" id="exRest" class="form-control" value="45">
+                        </div>
+                    </div>
+
+                    <!-- Multi-level video links -->
+                    <div style="background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:14px;margin-bottom:14px">
+                        <div style="font-size:13px;font-weight:700;color:var(--primary-light);margin-bottom:10px">
+                            📹 روابط الفيديوهات التوضيحية بحسب المستوى (يفتح مباشرة داخل الموقع):
+                        </div>
+                        <div class="form-group" style="margin-bottom:10px">
+                            <label style="font-size:12px">🟢 فيديو المستوى المبتدئ</label>
+                            <input type="text" id="exVideoBeg" class="form-control" placeholder="https://youtube.com/watch?v=...">
+                        </div>
+                        <div class="form-group" style="margin-bottom:10px">
+                            <label style="font-size:12px">🟡 فيديو المستوى المتوسط</label>
+                            <input type="text" id="exVideoInt" class="form-control" placeholder="https://youtube.com/watch?v=...">
+                        </div>
+                        <div class="form-group" style="margin-bottom:0">
+                            <label style="font-size:12px">🔴 فيديو المستوى المتقدم</label>
+                            <input type="text" id="exVideoAdv" class="form-control" placeholder="https://youtube.com/watch?v=...">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>ملاحظات التكنيك للعميلة</label>
+                        <input type="text" id="exNotes" class="form-control" placeholder="مثال: الضغط بكعب القدم مع ثبات في القمة">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-ghost" onclick="closeModal('addExerciseToWorkoutModal')">إلغاء</button>
+                    <button type="submit" class="btn btn-primary">إضافة التمرين</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: ADD MEAL -->
+    <div class="modal-backdrop" id="addMealModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 class="modal-title">🥗 إضافة وجبة للخطة</h3>
+                <button class="modal-close" onclick="closeModal('addMealModal')">&times;</button>
+            </div>
+            <form onsubmit="handleCreateMeal(event)">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>نوع الوجبة *</label>
+                        <select id="newMealType" class="form-control" required>
+                            <option value="فطار">فطار</option>
+                            <option value="سناك 1">سناك 1</option>
+                            <option value="غداء">غداء</option>
+                            <option value="سناك 2">سناك 2</option>
+                            <option value="عشاء">عشاء</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>اسم الوجبة *</label>
+                        <input type="text" id="newMealName" class="form-control" placeholder="مثال: شوفان بالبروتين والتوت" required>
+                    </div>
+                    <div class="form-group">
+                        <label>المكونات والتفاصيل بالجرامات</label>
+                        <textarea id="newMealDesc" class="form-control" rows="3" placeholder="50 جم شوفان + سكوب بروتين + 10 جم مكسرات..."></textarea>
+                    </div>
+                    <div style="display:grid;grid-template-columns:repeat(4, 1fr);gap:8px">
+                        <div class="form-group">
+                            <label style="font-size:11px">سعرات</label>
+                            <input type="number" id="newMealCal" class="form-control" placeholder="0">
+                        </div>
+                        <div class="form-group">
+                            <label style="font-size:11px">بروتين</label>
+                            <input type="number" id="newMealProt" class="form-control" placeholder="0">
+                        </div>
+                        <div class="form-group">
+                            <label style="font-size:11px">كارب</label>
+                            <input type="number" id="newMealCarb" class="form-control" placeholder="0">
+                        </div>
+                        <div class="form-group">
+                            <label style="font-size:11px">دهون</label>
+                            <input type="number" id="newMealFat" class="form-control" placeholder="0">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-ghost" onclick="closeModal('addMealModal')">إلغاء</button>
+                    <button type="submit" class="btn btn-primary">إضافة الوجبة</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: ADD MEASUREMENT (COACH) WITH CUSTOM FIELDS -->
+    <div class="modal-backdrop" id="addMeasurementModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 class="modal-title">📏 تسجيل مقاسات جديدة للعميلة</h3>
+                <button class="modal-close" onclick="closeModal('addMeasurementModal')">&times;</button>
+            </div>
+            <form id="coachAddMeasForm" onsubmit="handleCreateMeasurement(event)">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>الوزن (كجم) *</label>
+                        <input type="number" step="0.1" id="newMWeight" class="form-control" required>
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                        <div class="form-group">
+                            <label>الخصر (سم)</label>
+                            <input type="number" step="0.5" id="newMWaist" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label>الأرداف (سم)</label>
+                            <input type="number" step="0.5" id="newMHips" class="form-control">
+                        </div>
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                        <div class="form-group">
+                            <label>الفخذ (سم)</label>
+                            <input type="number" step="0.5" id="newMThighs" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label>الذراع (سم)</label>
+                            <input type="number" step="0.5" id="newMArms" class="form-control">
+                        </div>
+                    </div>
+
+                    <!-- Custom Measurement Rows -->
+                    <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border-soft)">
+                        <div class="flex-between mb-8">
+                            <label style="font-size:13px;font-weight:700;color:var(--primary-light)">
+                                🏷️ مقاسات إضافية مخصصة (سمانة، بطن سفلية، نسبة دهون...):
+                            </label>
+                            <button type="button" class="btn btn-outline btn-sm" onclick="addCoachCustomMeasurementRow()">
+                                + إضافة مقاس
+                            </button>
+                        </div>
+                        <div id="coachCustomMeasContainer"></div>
+                    </div>
+
+                    <!-- InBody Upload Zone -->
+                    <div style="margin-top:16px;padding:16px 14px;border:1.5px dashed rgba(242,138,179,0.35);border-radius:14px;background:linear-gradient(180deg, rgba(242,138,179,0.03), rgba(20,10,17,0.4));text-align:center">
+                        <div style="font-size:14px;font-weight:800;color:var(--accent-2);margin-bottom:12px">صورة تقرير InBody</div>
+                        <input type="file" id="coachInbodyFileInput" accept="image/*" style="display:none" onchange="handleCoachInbodySelect(this)">
+                        <button type="button" class="btn btn-primary btn-sm" style="display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:12px" onclick="document.getElementById('coachInbodyFileInput').click()">
+                            <i class="ti ti-camera" style="font-size:16px"></i> اختيار صورة التقرير / تصوير بالكاميرا
+                        </button>
+                        <div id="coachInbodyStatus" style="font-size:12px;color:var(--accent-green);margin-top:8px;font-weight:700;display:none"></div>
+                        <div id="coachInbodyThumbWrap" style="display:none;margin-top:12px;position:relative">
+                            <img id="coachInbodyThumb" src="" alt="InBody Preview" style="max-width:100%;max-height:140px;border-radius:10px;border:1.5px solid rgba(242,138,179,0.4);object-fit:contain;background:#0d060b">
+                            <button type="button" onclick="clearCoachInbodySelection()" style="position:absolute;top:-8px;left:calc(50% - 70px);background:#ef4444;color:#fff;border:none;border-radius:50%;width:22px;height:22px;font-size:11px;cursor:pointer">&times;</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-ghost" onclick="closeModal('addMeasurementModal')">إلغاء</button>
+                    <button type="submit" id="coachSaveMeasBtn" class="btn btn-primary">حفظ القياس</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: INBODY REPORT LIGHTBOX -->
+    <div class="modal-backdrop" id="coachInbodyModal" onclick="closeCoachInbodyModal()">
+        <div class="modal-box" style="max-width:620px;text-align:center;padding:16px" onclick="event.stopPropagation()">
+            <div class="modal-header" style="margin-bottom:12px">
+                <h3 class="modal-title">📄 تقرير InBody للعميلة</h3>
+                <button class="modal-close" onclick="closeCoachInbodyModal()">&times;</button>
+            </div>
+            <div style="max-height:75vh;overflow:auto;display:flex;align-items:center;justify-content:center;background:#0d060b;border-radius:12px;padding:8px">
+                <img id="coachInbodyModalImg" src="" alt="InBody Report" style="max-width:100%;max-height:70vh;border-radius:8px;object-fit:contain">
+            </div>
+            <div style="margin-top:14px;display:flex;justify-content:center;gap:10px">
+                <a id="coachInbodyDirectLink" href="#" target="_blank" class="btn btn-primary btn-sm" style="text-decoration:none">
+                    فتح الصورة بالحجم الكامل ↗
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: IN-APP MULTI-LEVEL VIDEO PLAYER (COACH PREVIEW) -->
+    <div class="modal-backdrop" id="coachVideoModal" style="z-index:1100">
+        <div class="modal-box" style="max-width:680px">
+            <div class="modal-header">
+                <div>
+                    <div style="font-size:12px;color:var(--primary-light);font-weight:700">معاينة فيديو الحركة والتكنيك</div>
+                    <h3 class="modal-title" id="coachVideoModalTitle">اسم التمرين</h3>
+                </div>
+                <button class="modal-close" onclick="closeCoachVideoModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="level-tabs">
+                    <button class="level-tab-btn" id="btnCoachVidBeg" onclick="switchCoachVideoLevel('beginner')">🌱 مبتدئة</button>
+                    <button class="level-tab-btn active" id="btnCoachVidInt" onclick="switchCoachVideoLevel('intermediate')">⚡ متوسطة</button>
+                    <button class="level-tab-btn" id="btnCoachVidAdv" onclick="switchCoachVideoLevel('advanced')">🔥 متقدمة</button>
+                </div>
+
+                <div class="video-wrapper">
+                    <iframe id="coachVideoIframe" src="about:blank" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-ghost btn-block" onclick="closeCoachVideoModal()">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: CLIENT SHARE CREDENTIALS -->
+    <div class="modal-backdrop" id="shareCredsModal" style="z-index: 2000;">
+        <div class="modal-box" style="max-width: 480px;">
+            <div class="modal-header">
+                <h3 class="modal-title">🔑 بيانات دخول المشتركة</h3>
+                <button class="modal-close" onclick="closeModal('shareCredsModal')">&times;</button>
+            </div>
+            <div class="modal-body text-center">
+                <div style="font-size:44px;margin-bottom:12px">📱</div>
+                <p class="text-sm text-muted mb-16">
+                    يمكنك الآن نسخ رسالة الترحيب وبيانات الدخول وإرسالها للمشتركة مباشرة عبر واتساب:
+                </p>
+
+                <div style="background:var(--surface-2, #211D2C);border:1px solid var(--border);border-radius:12px;padding:16px;text-align:right;font-size:13px;line-height:1.8;white-space:pre-wrap;color:var(--text)"
+                    id="shareCredsText"></div>
+
+                <button class="btn btn-primary btn-block mt-20" onclick="copyShareText()">
+                    📋 نسخ الرسالة إلى الحافظة
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation & Custom Alert Modal -->
+    <div class="modal-backdrop" id="appConfirmModal" style="z-index: 2000;">
+        <div class="modal-box modal-box-confirm">
+            <div class="confirm-icon" id="confirmModalIcon"></div>
+            <h3 class="confirm-title" id="confirmModalTitle">تأكيد الإجراء</h3>
+            <p class="confirm-message" id="confirmModalMessage">هل أنتِ متأكدة من رغبتك في المتابعة؟</p>
+            <div class="confirm-actions">
+                <button type="button" class="btn btn-primary" id="confirmModalActionBtn">تأكيد</button>
+                <button type="button" class="btn btn-ghost" id="confirmModalCancelBtn" onclick="closeConfirmModal()">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="drive-uploader.js"></script>
+    <script src="icons.js"></script>
+    <script src="db.js"></script>
+    <script>
+        const _authCoach = DB.requireAuth('admin');
+        if (!_authCoach) {
+            throw new Error('Unauthorized access - redirecting to login');
+        }
+
+        const clientId = new URLSearchParams(window.location.search).get('id');
+        let currentClient = null;
+        let coachActiveExerciseVideo = null;
+
+        function toArabicDigits(num) {
+            if (num === null || num === undefined) return '';
+            const ar = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+            return String(num).replace(/[0-9]/g, d => ar[+d]);
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function showToast(msg) {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `<span>✓</span> <span>${msg}</span>`;
+            document.getElementById('toastContainer').appendChild(toast);
+            setTimeout(() => toast.classList.add('show'), 10);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Modal Icon SVG Generator matching Luxury Reference
+        function getModalIconSvg(icon) {
+            if (icon === '🚪' || icon === 'logout') {
+                return `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>`;
+            }
+            if (icon === '🗑️' || icon === 'trash' || icon === 'delete') {
+                return `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12"/><path d="M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/></svg>`;
+            }
+            if (icon === '⏸️' || icon === 'pause') {
+                return `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>`;
+            }
+            if (icon === '▶️' || icon === 'play') {
+                return `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>`;
+            }
+            if (icon === '✓' || icon === 'check') {
+                return `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+            }
+            return `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`;
+        }
+
+        // Custom Dialog System (Replaces native browser popups)
+        function showConfirm({ title, message, icon = '⚠️', confirmText = 'تأكيد', confirmClass = 'btn-danger', cancelText = 'إلغاء', onConfirm }) {
+            const iconEl = document.getElementById('confirmModalIcon');
+            iconEl.innerHTML = getModalIconSvg(icon);
+            
+            if (confirmClass.includes('danger') || icon === '🗑️') {
+                iconEl.className = 'confirm-icon danger';
+            } else if (icon === '⏸️' || confirmClass.includes('warning')) {
+                iconEl.className = 'confirm-icon pause';
+            } else {
+                iconEl.className = 'confirm-icon';
+            }
+
+            document.getElementById('confirmModalTitle').textContent = title;
+            document.getElementById('confirmModalMessage').textContent = message;
+            
+            const confirmBtn = document.getElementById('confirmModalActionBtn');
+            confirmBtn.textContent = confirmText;
+            confirmBtn.className = `btn ${confirmClass}`;
+            confirmBtn.onclick = () => {
+                closeConfirmModal();
+                if (onConfirm) onConfirm();
+            };
+            
+            const cancelBtn = document.getElementById('confirmModalCancelBtn');
+            cancelBtn.textContent = cancelText;
+            cancelBtn.style.display = 'inline-flex';
+            document.getElementById('appConfirmModal').classList.add('open');
+        }
+
+        function showAlert({ title, message, icon = 'ℹ️', buttonText = 'حسناً', onOk }) {
+            const iconEl = document.getElementById('confirmModalIcon');
+            iconEl.innerHTML = getModalIconSvg(icon);
+            iconEl.className = 'confirm-icon';
+            document.getElementById('confirmModalTitle').textContent = title;
+            document.getElementById('confirmModalMessage').textContent = message;
+            
+            const confirmBtn = document.getElementById('confirmModalActionBtn');
+            confirmBtn.textContent = buttonText;
+            confirmBtn.className = 'btn btn-primary';
+            confirmBtn.onclick = () => {
+                closeConfirmModal();
+                if (onOk) onOk();
+            };
+            
+            document.getElementById('confirmModalCancelBtn').style.display = 'none';
+            document.getElementById('appConfirmModal').classList.add('open');
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('appConfirmModal').classList.remove('open');
+        }
+
+        function loadClientData() {
+            if (!clientId) {
+                showAlert({
+                    title: 'خطأ',
+                    message: 'لم يتم تحديد المشتركة المراد عرضها.',
+                    icon: '⚠️',
+                    onOk: () => { window.location.href = 'admin.html'; }
+                });
+                return;
+            }
+
+            currentClient = DB.getClient(clientId);
+            if (!currentClient) {
+                showAlert({
+                    title: 'غير موجودة',
+                    message: 'بيانات المشتركة غير موجودة أو تم حذفها.',
+                    icon: '⚠️',
+                    onOk: () => { window.location.href = 'admin.html'; }
+                });
+                return;
+            }
+
+            document.getElementById('clientName').textContent = currentClient.full_name;
+            document.getElementById('clientAvatar').textContent = currentClient.full_name.charAt(0);
+            document.getElementById('clientUsername').textContent = '@' + currentClient.username;
+            document.getElementById('clientGoal').textContent = currentClient.goal || 'غير محدد';
+            
+            const levelMap = { 'Beginner': 'مبتدئة', 'Intermediate': 'متوسطة', 'Advanced': 'متقدمة' };
+            const levelBadgeClass = { 'Beginner': 'badge beginner', 'Intermediate': 'badge mid', 'Advanced': 'badge advanced' };
+            const lvl = currentClient.level || 'Beginner';
+            const clientLevelEl = document.getElementById('clientLevel');
+            if (clientLevelEl) {
+                clientLevelEl.textContent = levelMap[lvl] || lvl;
+                clientLevelEl.className = levelBadgeClass[lvl] || 'badge beginner';
+            }
+
+            // Status Badge & Toggle Button
+            const isSuspended = currentClient.status === 'paused' || currentClient.status === 'suspended' || currentClient.account_status === 'suspended' || currentClient.account_status === 'paused';
+            const statusBadge = document.getElementById('clientStatusBadge');
+            if (statusBadge) {
+                statusBadge.textContent = isSuspended ? 'معطل مؤقتاً' : 'نشط';
+                statusBadge.className = 'badge ' + (isSuspended ? 'suspended' : 'on');
+            }
+            const btnToggle = document.getElementById('btnToggleStatus');
+            if (btnToggle) {
+                btnToggle.innerHTML = isSuspended 
+                    ? `${Icon('player-play', 14)} <span>تفعيل الحساب</span>` 
+                    : `${Icon('player-pause', 14)} <span>تعطيل الحساب</span>`;
+                btnToggle.className = 'pill-btn ' + (isSuspended ? 'active-restore' : '');
+            }
+
+            document.getElementById('infoFullName').value = currentClient.full_name;
+            document.getElementById('infoUsername').value = currentClient.username;
+            const pwInput = document.getElementById('infoPassword');
+            pwInput.value = currentClient.password;
+            pwInput.type = 'password';
+            const eyeEl = document.getElementById('pwToggleEye');
+            if (eyeEl) eyeEl.innerHTML = Icon('eye', 18);
+            const copyBtn = document.getElementById('pwCopyBtn');
+            if (copyBtn) copyBtn.innerHTML = Icon('copy', 18);
+            document.getElementById('infoPhone').value = currentClient.phone || '';
+            document.getElementById('infoAge').value = currentClient.age || '';
+            document.getElementById('infoHeight').value = currentClient.height || '';
+            document.getElementById('infoWeight').value = currentClient.weight || '';
+            document.getElementById('infoLevel').value = currentClient.level || 'Beginner';
+            document.getElementById('infoWorkoutsCount').value = currentClient.weekly_workouts || 3;
+            document.getElementById('infoGoal').value = currentClient.goal || '';
+            document.getElementById('infoFoodPreferences').value = currentClient.food_preferences || '';
+            document.getElementById('infoCoachNotes').value = currentClient.coach_notes || '';
+
+            document.getElementById('macroCalories').value = currentClient.daily_calories || 1600;
+            document.getElementById('macroProtein').value = currentClient.protein_grams || 120;
+            document.getElementById('macroCarbs').value = currentClient.carbs_grams || 150;
+            document.getElementById('macroFats').value = currentClient.fats_grams || 45;
+            document.getElementById('macroWater').value = currentClient.water_liters || 2.5;
+            document.getElementById('macroVitamins').value = currentClient.vitamins_supplements || '';
+
+            // Render Subscription Information
+            renderProfileSubscription(currentClient);
+        }
+
+        function renderProfileSubscription(client) {
+            if (!client) return;
+            const sub = DB.getClientSubscriptionInfo ? DB.getClientSubscriptionInfo(client) : { hasPackage: false };
+            
+            // Header badge
+            const headerPkgBadge = document.getElementById('clientPackageBadge');
+            if (headerPkgBadge) {
+                if (sub.hasPackage) {
+                    headerPkgBadge.style.display = 'inline-flex';
+                    headerPkgBadge.innerHTML = `<i class="ti ti-gift" style="margin-left:4px"></i> <span>${client.package_name || 'باقة معتمدة'} · ${sub.daysText}</span>`;
+                    if (sub.status === 'expired') {
+                        headerPkgBadge.style.color = 'var(--danger)';
+                        headerPkgBadge.style.borderColor = 'rgba(222, 87, 93, 0.4)';
+                        headerPkgBadge.style.background = 'rgba(222, 87, 93, 0.12)';
+                    } else if (sub.status === 'expiring') {
+                        headerPkgBadge.style.color = 'var(--warning)';
+                        headerPkgBadge.style.borderColor = 'rgba(229, 164, 64, 0.4)';
+                        headerPkgBadge.style.background = 'rgba(229, 164, 64, 0.12)';
+                    } else {
+                        headerPkgBadge.style.color = 'var(--accent-2)';
+                        headerPkgBadge.style.borderColor = 'rgba(242, 138, 179, 0.35)';
+                        headerPkgBadge.style.background = 'rgba(242, 138, 179, 0.15)';
+                    }
+                } else {
+                    headerPkgBadge.style.display = 'none';
+                }
+            }
+
+            // Render package select options
+            const pkgSelect = document.getElementById('clientSubPackageSelect');
+            const currentPkgId = client.package_id || '';
+
+            if (pkgSelect) {
+                const packages = DB.getPackages ? DB.getPackages() : [];
+                let optionsHtml = `<option value="">بدون باقة (حساب عادي بدون خطة مخصصة)</option>`;
+                optionsHtml += packages.map(pkg => {
+                    const durationText = pkg.duration_months 
+                        ? `${pkg.duration_months} ${pkg.duration_months === 1 ? 'شهر' : (pkg.duration_months === 2 ? 'شهران' : 'شهور')}` 
+                        : `${pkg.duration_days} يوم`;
+                    const priceFormatted = pkg.price ? `${Number(pkg.price).toLocaleString('ar-EG')} ${pkg.currency || 'ج.م'}` : 'مجاني';
+                    const isSel = pkg.id === currentPkgId ? 'selected' : '';
+                    const badgeText = pkg.badge ? `${pkg.badge} ` : '';
+                    return `<option value="${pkg.id}" ${isSel}>${badgeText}${pkg.name} — (${durationText} · ${priceFormatted})</option>`;
+                }).join('');
+
+                pkgSelect.innerHTML = optionsHtml;
+                pkgSelect.value = currentPkgId;
+            }
+
+            const titleEl = document.getElementById('subPackageTitle');
+            if (titleEl) titleEl.textContent = client.package_name || 'لا توجد باقة معتمدة حالياً';
+
+            const daysLeftEl = document.getElementById('subDaysLeftText');
+            if (daysLeftEl) {
+                daysLeftEl.textContent = sub.hasPackage ? sub.daysText : 'غير محدد';
+                daysLeftEl.style.color = sub.status === 'expired' ? 'var(--danger)' : (sub.status === 'expiring' ? 'var(--warning)' : 'var(--accent-2)');
+            }
+
+            const startInput = document.getElementById('clientSubStartDate');
+            if (startInput) startInput.value = client.subscription_start || '';
+
+            const endInput = document.getElementById('clientSubEndDate');
+            if (endInput) endInput.value = client.subscription_end || '';
+
+            const priceInput = document.getElementById('clientSubPrice');
+            if (priceInput) priceInput.value = client.package_price !== null && client.package_price !== undefined ? client.package_price : '';
+
+            const startText = document.getElementById('subStartText');
+            if (startText) startText.textContent = `البدء: ${client.subscription_start || 'غير محدد'}`;
+
+            const endText = document.getElementById('subEndText');
+            if (endText) endText.textContent = `الانتهاء: ${client.subscription_end || 'غير محدد'}`;
+
+            const progressText = document.getElementById('subProgressPercent');
+            if (progressText) progressText.textContent = `${toArabicDigits(sub.progressPercent || 0)}٪`;
+
+            const progressBar = document.getElementById('subProgressBar');
+            if (progressBar) progressBar.style.width = `${sub.progressPercent || 0}%`;
+
+            const statusBadge = document.getElementById('subStatusBadge');
+            if (statusBadge) {
+                statusBadge.textContent = sub.label;
+                if (sub.status === 'expired') {
+                    statusBadge.className = 'badge suspended';
+                } else if (sub.status === 'expiring') {
+                    statusBadge.className = 'badge mid';
+                } else if (sub.status === 'active') {
+                    statusBadge.className = 'badge on';
+                } else {
+                    statusBadge.className = 'badge';
+                }
+            }
+        }
+
+        function handleProfilePackageChange(pkgId) {
+            const pkgSelect = document.getElementById('clientSubPackageSelect');
+            if (pkgSelect) pkgSelect.value = pkgId || '';
+
+            const titleEl = document.getElementById('subPackageTitle');
+
+            if (!pkgId) {
+                document.getElementById('clientSubPrice').value = '';
+                if (titleEl) titleEl.textContent = 'لا توجد باقة معتمدة حالياً';
+                return;
+            }
+
+            const pkg = DB.getPackage(pkgId);
+            if (!pkg) return;
+
+            if (titleEl) titleEl.textContent = pkg.name;
+            document.getElementById('clientSubPrice').value = pkg.price || '';
+            const startInput = document.getElementById('clientSubStartDate');
+            if (!startInput.value) {
+                const now = new Date();
+                const y = now.getFullYear();
+                const m = String(now.getMonth() + 1).padStart(2, '0');
+                const d = String(now.getDate()).padStart(2, '0');
+                startInput.value = `${y}-${m}-${d}`;
+            }
+            recalculateProfileSubDates();
+        }
+
+        function selectProfilePackage(pkgId) {
+            handleProfilePackageChange(pkgId);
+        }
+
+        function recalculateProfileSubDates() {
+            const pkgSelect = document.getElementById('clientSubPackageSelect');
+            const startInput = document.getElementById('clientSubStartDate');
+            const endInput = document.getElementById('clientSubEndDate');
+
+            if (!startInput.value) return;
+
+            const pkgId = pkgSelect ? pkgSelect.value : null;
+            let durationDays = 30;
+            if (pkgId) {
+                const pkg = DB.getPackage(pkgId);
+                if (pkg && pkg.duration_days) durationDays = pkg.duration_days;
+            }
+
+            const parts = startInput.value.split('-');
+            const sDate = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
+            const eDate = new Date(sDate.getTime());
+            eDate.setDate(eDate.getDate() + durationDays);
+
+            const ey = eDate.getFullYear();
+            const em = String(eDate.getMonth() + 1).padStart(2, '0');
+            const ed = String(eDate.getDate()).padStart(2, '0');
+            endInput.value = `${ey}-${em}-${ed}`;
+        }
+
+        function saveProfileSubscription() {
+            if (!currentClient) return;
+
+            const pkgSelect = document.getElementById('clientSubPackageSelect');
+            const pkgId = pkgSelect ? pkgSelect.value : '';
+            const startInput = document.getElementById('clientSubStartDate');
+            const endInput = document.getElementById('clientSubEndDate');
+            const priceInput = document.getElementById('clientSubPrice');
+
+            let pkgName = null;
+            if (pkgId) {
+                const pkg = DB.getPackage(pkgId);
+                if (pkg) pkgName = pkg.name;
+            }
+
+            const updates = {
+                package_id: pkgId || null,
+                package_name: pkgName,
+                package_price: priceInput && priceInput.value ? parseFloat(priceInput.value) : null,
+                subscription_start: startInput && startInput.value ? startInput.value : null,
+                subscription_end: endInput && endInput.value ? endInput.value : null
+            };
+
+            currentClient = DB.updateClient(currentClient.id, updates);
+            renderProfileSubscription(currentClient);
+            showToast('تم حفظ وتحديث بيانات الاشتراك بنجاح! 🎉');
+        }
+
+        function quickRenewSubscription(daysToAdd = 30) {
+            if (!currentClient) return;
+
+            const endInput = document.getElementById('clientSubEndDate');
+            let baseDate = new Date();
+            if (endInput && endInput.value) {
+                const parts = endInput.value.split('-');
+                const curEnd = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
+                if (curEnd.getTime() > baseDate.getTime()) {
+                    baseDate = curEnd;
+                }
+            }
+
+            baseDate.setDate(baseDate.getDate() + daysToAdd);
+            const ey = baseDate.getFullYear();
+            const em = String(baseDate.getMonth() + 1).padStart(2, '0');
+            const ed = String(baseDate.getDate()).padStart(2, '0');
+            const newEnd = `${ey}-${em}-${ed}`;
+
+            endInput.value = newEnd;
+            saveProfileSubscription();
+            showToast(`تم تمديد الاشتراك ${toArabicDigits(daysToAdd)} يوماً بنجاح! ✓`);
+        }
+
+        function togglePasswordVisibility() {
+            const input = document.getElementById('infoPassword');
+            const eye = document.getElementById('pwToggleEye');
+            if (!input || !eye) return;
+            if (input.type === 'password') {
+                input.type = 'text';
+                eye.innerHTML = Icon('eye-off', 18);
+            } else {
+                input.type = 'password';
+                eye.innerHTML = Icon('eye', 18);
+            }
+        }
+
+        // Safe Clipboard Copy Helper (works on file:// and all origins)
+        function copyToClipboard(text) {
+            if (navigator.clipboard && window.isSecureContext) {
+                return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+            } else {
+                fallbackCopy(text);
+                return Promise.resolve();
+            }
+        }
+
+        function fallbackCopy(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            ta.style.top = '-9999px';
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            try {
+                document.execCommand('copy');
+            } catch (e) {
+                console.warn('execCommand copy fallback failed', e);
+            }
+            document.body.removeChild(ta);
+        }
+
+        function copyPasswordToClipboard() {
+            const input = document.getElementById('infoPassword');
+            if (!input || !input.value) return;
+            copyToClipboard(input.value);
+            showToast('تم نسخ كلمة المرور إلى الحافظة ✓');
+        }
+
+        function toggleCurrentClientStatus() {
+            if (!currentClient) return;
+            const isSuspended = currentClient.status === 'paused' || currentClient.status === 'suspended' || currentClient.account_status === 'suspended';
+            const action = isSuspended ? 'تفعيل' : 'تعطيل';
+            showConfirm({
+                title: `${action} الحساب`,
+                message: isSuspended
+                    ? `هل تريدين تفعيل حساب "${currentClient.full_name}" والسماح لها بتسجيل الدخول؟`
+                    : `هل تريدين تعطيل حساب "${currentClient.full_name}" مؤقتاً؟ لن تتمكن من تسجيل الدخول حتى إعادة التفعيل.`,
+                icon: isSuspended ? '▶️' : '⏸️',
+                confirmText: `${action} الحساب`,
+                confirmClass: isSuspended ? 'btn-primary' : 'btn-danger',
+                onConfirm: () => {
+                    DB.toggleClientStatus(clientId);
+                    loadClientData();
+                    showToast(`تم ${action} الحساب بنجاح ✓`);
+                }
+            });
+        }
+
+        function switchProfileTab(tab) {
+            document.querySelectorAll('.tab, .tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('tabInfo').style.display = tab === 'info' ? 'block' : 'none';
+            document.getElementById('tabWorkouts').style.display = tab === 'workouts' ? 'block' : 'none';
+            document.getElementById('tabNutrition').style.display = tab === 'nutrition' ? 'block' : 'none';
+            document.getElementById('tabMeasurements').style.display = tab === 'measurements' ? 'block' : 'none';
+            document.getElementById('tabCheckins').style.display = tab === 'checkins' ? 'block' : 'none';
+
+            if (tab === 'info') {
+                const b = document.getElementById('tabBtnInfo');
+                if (b) b.classList.add('active');
+            } else if (tab === 'workouts') {
+                const b = document.getElementById('tabBtnWorkouts');
+                if (b) b.classList.add('active');
+                renderWorkoutsManage();
+            } else if (tab === 'nutrition') {
+                const b = document.getElementById('tabBtnNutrition');
+                if (b) b.classList.add('active');
+                renderMealsManage();
+            } else if (tab === 'measurements') {
+                const b = document.getElementById('tabBtnMeasurements');
+                if (b) b.classList.add('active');
+                renderMeasurementsManage();
+            } else if (tab === 'checkins') {
+                const b = document.getElementById('tabBtnCheckins');
+                if (b) b.classList.add('active');
+                renderCheckinsHistory();
+            }
+        }
+
+        function saveClientBasicInfo(e) {
+            if (e && e.preventDefault) e.preventDefault();
+
+            const pkgSelect = document.getElementById('clientSubPackageSelect');
+            const pkgId = pkgSelect ? pkgSelect.value : '';
+            const startInput = document.getElementById('clientSubStartDate');
+            const endInput = document.getElementById('clientSubEndDate');
+            const priceInput = document.getElementById('clientSubPrice');
+
+            let pkgName = null;
+            if (pkgId) {
+                const pkg = DB.getPackage(pkgId);
+                if (pkg) pkgName = pkg.name;
+            }
+
+            const updates = {
+                full_name: document.getElementById('infoFullName').value,
+                username: document.getElementById('infoUsername').value.trim().toLowerCase(),
+                password: document.getElementById('infoPassword').value.trim(),
+                phone: document.getElementById('infoPhone').value,
+                age: parseInt(document.getElementById('infoAge').value) || null,
+                height: parseFloat(document.getElementById('infoHeight').value) || null,
+                weight: parseFloat(document.getElementById('infoWeight').value) || null,
+                level: document.getElementById('infoLevel').value,
+                weekly_workouts: parseInt(document.getElementById('infoWorkoutsCount').value) || 3,
+                goal: document.getElementById('infoGoal').value,
+                food_preferences: document.getElementById('infoFoodPreferences').value,
+                coach_notes: document.getElementById('infoCoachNotes').value,
+                package_id: pkgId || null,
+                package_name: pkgName,
+                package_price: priceInput && priceInput.value ? parseFloat(priceInput.value) : null,
+                subscription_start: startInput && startInput.value ? startInput.value : null,
+                subscription_end: endInput && endInput.value ? endInput.value : null
+            };
+
+            currentClient = DB.updateClient(clientId, updates);
+            loadClientData();
+            showToast('تم حفظ وتأكيد كافة التعديلات بنجاح! 🎉');
+        }
+
+        function submitClientForm() {
+            const form = document.getElementById('clientBasicForm');
+            if (form) {
+                if (form.requestSubmit) {
+                    form.requestSubmit();
+                } else {
+                    form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+                }
+            }
+        }
+
+        function saveClientMacros(e) {
+            e.preventDefault();
+            const updates = {
+                daily_calories: parseInt(document.getElementById('macroCalories').value) || 0,
+                protein_grams: parseInt(document.getElementById('macroProtein').value) || 0,
+                carbs_grams: parseInt(document.getElementById('macroCarbs').value) || 0,
+                fats_grams: parseInt(document.getElementById('macroFats').value) || 0,
+                water_liters: parseFloat(document.getElementById('macroWater').value) || 2.5,
+                vitamins_supplements: document.getElementById('macroVitamins').value
+            };
+
+            DB.updateClient(clientId, updates);
+            showToast('تم تحديث أهداف التغذية والماكروز!');
+        }
+
+        let currentShareText = '';
+        function shareCredentials() {
+            if (!currentClient) return;
+            const siteUrl = window.location.href.split('client-profile.html')[0] + 'login.html';
+            currentShareText = `أهلاً بكِ في تدريب كابتن نور تامر! 🏋️‍♀️✨\n\nبيانات دخولكِ الخاصة على المنصة:\n🔗 رابط المنصة:\n${siteUrl}\n\n👤 اسم المستخدم: ${currentClient.username}\n🔑 كلمة المرور: ${currentClient.password || '123'}\n\nجاهزون للبدء؟ 💪`;
+            
+            const shareBox = document.getElementById('shareCredsText');
+            if (shareBox) shareBox.textContent = currentShareText;
+            copyToClipboard(currentShareText);
+            
+            // تأكيد مرئي فوري على الزر
+            const btn = document.querySelector('.copy-btn');
+            if (btn) {
+                const originalHtml = btn.innerHTML;
+                btn.innerHTML = `<i class="ti ti-check" style="color:#7ee3ac"></i> <span style="color:#7ee3ac">تم النسخ بنجاح! ✓</span>`;
+                setTimeout(() => {
+                    btn.innerHTML = originalHtml;
+                }, 1800);
+            }
+
+            showToast('تم نسخ بيانات الدخول! يمكنكِ إرسالها للعميلة الآن على واتساب.');
+        }
+
+        function copyShareText() {
+            copyToClipboard(currentShareText);
+            showToast('تم نسخ الرسالة إلى الحافظة ✓');
+            closeModal('shareCredsModal');
+        }
+
+        function deleteCurrentClient() {
+            if (!currentClient) return;
+            showConfirm({
+                title: 'حذف حساب المشتركة',
+                message: `هل أنتِ متأكدة من حذف حساب "${currentClient.full_name}" بالكامل مع جميع سجلاتها وجداولها نهائياً؟ لا يمكن التراجع عن هذا الإجراء.`,
+                icon: '🗑️',
+                confirmText: 'حذف نهائي',
+                confirmClass: 'btn-danger',
+                onConfirm: () => {
+                    DB.deleteClient(clientId);
+                    showToast('تم حذف حساب المشتركة بنجاح ✓');
+                    setTimeout(() => {
+                        window.location.href = 'admin.html';
+                    }, 600);
+                }
+            });
+        }
+
+        // Workouts & Multi-level Videos
+        function renderWorkoutsManage() {
+            const workouts = DB.getWorkouts(clientId);
+            const container = document.getElementById('workoutsManageContainer');
+
+            if (!workouts || workouts.length === 0) {
+                container.innerHTML = `<div class="section-card text-center text-muted" style="padding:40px;text-align:center">لم يتم إضافة أي أيام تمرين لهذه المشتركة بعد. اضغطي على "+ إضافة يوم تمرينة جديد"</div>`;
+                return;
+            }
+
+            container.innerHTML = workouts.map(w => {
+                const exercises = DB.getWorkoutExercises(w.id);
+                return `
+                    <div class="workout-manage-card">
+                        <div class="flex-between" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+                            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                                <span class="badge beginner" style="font-size:12px;padding:4px 12px">${w.day}</span>
+                                <b style="font-size:16px;color:var(--text)">${w.title}</b>
+                                ${w.completed_date ? `<span class="badge on" style="font-size:11px">${Icon('check', 12)} أنجزته المشتركة (${w.completed_date})</span>` : ''}
+                            </div>
+                            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+                                <label style="cursor:pointer;font-size:12px;display:flex;align-items:center;gap:6px;color:var(--text-muted)">
+                                    <input type="checkbox" ${w.is_visible ? 'checked' : ''} onchange="toggleWorkoutVis('${w.id}', this.checked)">
+                                    <span>${w.is_visible ? '✓ متاح للعميلة' : '🔒 مخفي'}</span>
+                                </label>
+                                <button class="pill-btn" onclick="openAddExerciseModalForWorkout('${w.id}')">
+                                    ${Icon('plus', 14)} إضافة حركة
+                                </button>
+                                <button class="pill-btn danger" onclick="deleteWorkoutItem('${w.id}')" title="حذف اليوم">
+                                    ${Icon('trash', 14)}
+                                </button>
+                            </div>
+                        </div>
+
+                        <div style="margin-top:14px">
+                            ${exercises.length > 0 ? exercises.map((ex, idx) => `
+                                <div class="exercise-mini-row">
+                                    <div>
+                                        <b style="color:var(--text)">${idx + 1}. ${ex.exercise_name}</b>
+                                        <span style="margin:0 8px;color:var(--text-dim)">|</span>
+                                        <span style="color:var(--accent-2);font-weight:600">${ex.sets} مجموعات × ${ex.reps} تكرار</span>
+                                        ${ex.weight ? `<span style="color:var(--text-muted)"> (${ex.weight} كجم)</span>` : ''}
+                                    </div>
+                                    <div style="display:flex;align-items:center;gap:8px">
+                                        <button class="pill-btn" onclick="openCoachVideoModal('${ex.id}')" style="padding:5px 10px;font-size:11px">
+                                            ${Icon('video', 14)} معاينة الفيديوهات
+                                        </button>
+                                        <button class="pill-btn danger" onclick="deleteExItem('${ex.id}')" style="padding:5px 8px;font-size:11px" title="حذف الحركة">
+                                            ${Icon('x', 14)}
+                                        </button>
+                                    </div>
+                                </div>
+                            `).join('') : '<div class="text-xs text-muted" style="padding:8px 0;color:var(--text-dim)">لا توجد حركات مضافة في هذا اليوم</div>'}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            if (window.renderIcons) renderIcons(container);
+        }
+
+        function toggleWorkoutVis(id, checked) {
+            DB.updateWorkout(id, { is_visible: checked });
+            showToast('تم تحديث حالة الظهور');
+            renderWorkoutsManage();
+        }
+
+        function deleteWorkoutItem(id) {
+            showConfirm({
+                title: 'حذف يوم التمرين',
+                message: 'هل أنتِ متأكدة من حذف هذا اليوم وجميع تمارينه؟',
+                icon: '🗑️',
+                confirmText: 'حذف',
+                confirmClass: 'btn-danger',
+                onConfirm: () => {
+                    DB.deleteWorkout(id);
+                    showToast('تم حذف يوم التمرين');
+                    renderWorkoutsManage();
+                }
+            });
+        }
+
+        function openAddExerciseModalForWorkout(workoutId) {
+            document.getElementById('targetWorkoutId').value = workoutId;
+            document.getElementById('exName').value = '';
+            document.getElementById('exVideoBeg').value = '';
+            document.getElementById('exVideoInt').value = '';
+            document.getElementById('exVideoAdv').value = '';
+            document.getElementById('exNotes').value = '';
+            openModal('addExerciseToWorkoutModal');
+        }
+
+        function handleSaveExerciseToWorkout(e) {
+            e.preventDefault();
+            const wid = document.getElementById('targetWorkoutId').value;
+            const name = document.getElementById('exName').value;
+            const sets = document.getElementById('exSets').value;
+            const reps = document.getElementById('exReps').value;
+            const weight = document.getElementById('exWeight').value;
+            const rest = document.getElementById('exRest').value;
+            const videoBeg = document.getElementById('exVideoBeg').value;
+            const videoInt = document.getElementById('exVideoInt').value;
+            const videoAdv = document.getElementById('exVideoAdv').value;
+            const notes = document.getElementById('exNotes').value;
+
+            DB.addWorkoutExercise({
+                workout_id: wid,
+                exercise_name: name,
+                sets: sets,
+                reps: reps,
+                weight: weight,
+                rest_seconds: rest,
+                video_url_beginner: videoBeg,
+                video_url_intermediate: videoInt,
+                video_url_advanced: videoAdv,
+                video_url: videoInt || videoBeg || videoAdv,
+                notes: notes
+            });
+
+            closeModal('addExerciseToWorkoutModal');
+            showToast('تمت إضافة الحركة مع روابط الفيديوهات للمستويات!');
+            renderWorkoutsManage();
+        }
+
+        function deleteExItem(id) {
+            showConfirm({
+                title: 'حذف الحركة',
+                message: 'هل تريدين حذف هذا التمرين من الجدول؟',
+                icon: '🗑️',
+                confirmText: 'حذف',
+                confirmClass: 'btn-danger',
+                onConfirm: () => {
+                    DB.deleteWorkoutExercise(id);
+                    showToast('تم حذف الحركة');
+                    renderWorkoutsManage();
+                }
+            });
+        }
+
+        function handleCreateWorkout(e) {
+            e.preventDefault();
+            const day = document.getElementById('newWDay').value;
+            const title = document.getElementById('newWTitle').value;
+            const visible = document.getElementById('newWVisible').checked;
+
+            DB.addWorkout({
+                client_id: clientId,
+                day: day,
+                title: title,
+                is_visible: visible
+            });
+
+            closeModal('addWorkoutModal');
+            showToast('تمت إضافة يوم التمرين!');
+            renderWorkoutsManage();
+        }
+
+        // Coach Video Preview Modal
+        function openCoachVideoModal(exerciseId) {
+            const exercises = DB.getData().workout_exercises;
+            const ex = exercises.find(e => e.id === exerciseId);
+            if (!ex) return;
+
+            coachActiveExerciseVideo = ex;
+            document.getElementById('coachVideoModalTitle').textContent = ex.exercise_name;
+            switchCoachVideoLevel('intermediate');
+            openModal('coachVideoModal');
+        }
+
+        function switchCoachVideoLevel(level) {
+            document.getElementById('btnCoachVidBeg').classList.remove('active');
+            document.getElementById('btnCoachVidInt').classList.remove('active');
+            document.getElementById('btnCoachVidAdv').classList.remove('active');
+
+            if (level === 'beginner') document.getElementById('btnCoachVidBeg').classList.add('active');
+            else if (level === 'advanced') document.getElementById('btnCoachVidAdv').classList.add('active');
+            else document.getElementById('btnCoachVidInt').classList.add('active');
+
+            if (!coachActiveExerciseVideo) return;
+
+            let targetUrl = '';
+            if (level === 'beginner') targetUrl = coachActiveExerciseVideo.video_url_beginner || coachActiveExerciseVideo.video_url;
+            else if (level === 'advanced') targetUrl = coachActiveExerciseVideo.video_url_advanced || coachActiveExerciseVideo.video_url;
+            else targetUrl = coachActiveExerciseVideo.video_url_intermediate || coachActiveExerciseVideo.video_url;
+
+            const embed = DB.getVideoEmbedUrl(targetUrl);
+            const iframe = document.getElementById('coachVideoIframe');
+            if (embed) {
+                iframe.src = embed;
+                iframe.style.display = 'block';
+            } else {
+                iframe.src = 'about:blank';
+                iframe.style.display = 'none';
+            }
+        }
+
+        function closeCoachVideoModal() {
+            document.getElementById('coachVideoIframe').src = 'about:blank';
+            closeModal('coachVideoModal');
+        }
+
+        // Meals Manage
+        function renderMealsManage() {
+            const meals = DB.getMealPlan(clientId);
+            const container = document.getElementById('mealsManageContainer');
+
+            if (!meals || meals.length === 0) {
+                container.innerHTML = `<div class="section-card text-center text-muted" style="padding:40px;text-align:center">لم يتم إضافة وجبات لهذه المشتركة بعد</div>`;
+                return;
+            }
+
+            container.innerHTML = meals.map(m => `
+                <div class="section-card" style="margin-bottom:14px">
+                    <div class="flex-between" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+                        <div style="display:flex;align-items:center;gap:10px">
+                            <span class="badge beginner">${m.meal_type}</span>
+                            <b style="font-size:15px;color:var(--text)">${m.meal_name}</b>
+                        </div>
+                        <button class="pill-btn danger" onclick="deleteMealItem('${m.id}')" style="padding:6px 12px">
+                            <i class="ti ti-trash"></i> حذف
+                        </button>
+                    </div>
+                    <div style="margin-top:8px;font-size:13px;color:var(--text-muted)">${m.description || 'بدون تفاصيل'}</div>
+                    <div class="meal-macros-mini" style="display:flex;gap:14px;margin-top:12px;font-size:12px;color:var(--text-muted);background:var(--surface-2);padding:10px 14px;border-radius:10px;border:1px solid var(--border);flex-wrap:wrap">
+                        <span>السعرات: <b style="color:var(--text)">${m.calories || 0} سعرة</b></span>
+                        <span>بروتين: <b style="color:var(--text)">${m.protein || 0} جم</b></span>
+                        <span>كارب: <b style="color:var(--text)">${m.carbs || 0} جم</b></span>
+                        <span>دهون: <b style="color:var(--text)">${m.fats || 0} جم</b></span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function handleCreateMeal(e) {
+            e.preventDefault();
+            DB.addMeal({
+                client_id: clientId,
+                meal_type: document.getElementById('newMealType').value,
+                meal_name: document.getElementById('newMealName').value,
+                description: document.getElementById('newMealDesc').value,
+                calories: document.getElementById('newMealCal').value,
+                protein: document.getElementById('newMealProt').value,
+                carbs: document.getElementById('newMealCarb').value,
+                fats: document.getElementById('newMealFat').value
+            });
+
+            closeModal('addMealModal');
+            showToast('تمت إضافة الوجبة بنجاح!');
+            renderMealsManage();
+        }
+
+        function deleteMealItem(id) {
+            showConfirm({
+                title: 'حذف الوجبة',
+                message: 'هل أنتِ متأكدة من حذف هذه الوجبة من النظام الغذائي؟',
+                icon: '🗑️',
+                confirmText: 'حذف',
+                confirmClass: 'btn-danger',
+                onConfirm: () => {
+                    DB.deleteMeal(id);
+                    showToast('تم حذف الوجبة');
+                    renderMealsManage();
+                }
+            });
+        }
+
+        // Measurements Manage (Standard + Custom Fields + InBody)
+        let coachSelectedInbodyFile = null;
+
+        function handleCoachInbodySelect(input) {
+            if (input.files && input.files[0]) {
+                const file = input.files[0];
+                coachSelectedInbodyFile = file;
+                const statusEl = document.getElementById('coachInbodyStatus');
+                statusEl.style.display = 'block';
+                statusEl.textContent = 'جاري تحضير ومعاينة الصورة...';
+
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    document.getElementById('coachInbodyThumb').src = e.target.result;
+                    document.getElementById('coachInbodyThumbWrap').style.display = 'inline-block';
+                    const sizeKb = Math.round(file.size / 1024);
+                    statusEl.textContent = `تم اختيار: ${file.name} (${sizeKb} KB) - سيتم ضغطها ورفعها لدرايف`;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function clearCoachInbodySelection() {
+            coachSelectedInbodyFile = null;
+            const fileInput = document.getElementById('coachInbodyFileInput');
+            if (fileInput) fileInput.value = '';
+            document.getElementById('coachInbodyThumb').src = '';
+            document.getElementById('coachInbodyThumbWrap').style.display = 'none';
+            const statusEl = document.getElementById('coachInbodyStatus');
+            statusEl.textContent = '';
+            statusEl.style.display = 'none';
+        }
+
+        function openCoachInbodyModal(url) {
+            if (!url) return;
+            document.getElementById('coachInbodyModalImg').src = url;
+            document.getElementById('coachInbodyDirectLink').href = url;
+            openModal('coachInbodyModal');
+        }
+
+        function closeCoachInbodyModal() {
+            closeModal('coachInbodyModal');
+            document.getElementById('coachInbodyModalImg').src = '';
+        }
+
+        function renderMeasurementsManage() {
+            const measurements = DB.getMeasurements(clientId);
+            const tbody = document.getElementById('measurementsTableBody');
+
+            if (!measurements || measurements.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="text-muted" style="padding:24px">لا توجد قياسات مسجلة</td></tr>`;
+                return;
+            }
+
+            const notifs = (DB.getData().notifications || []).filter(n => n.client_id === clientId && (n.type === 'inbody_uploaded' || (n.message && n.message.includes('[تقرير:'))));
+
+            tbody.innerHTML = measurements.map(m => {
+                let inbodyUrl = m.inbody_url;
+                if (!inbodyUrl && notifs.length > 0) {
+                    const mDate = new Date(m.measured_at).toISOString().split('T')[0];
+                    const matchedNotif = notifs.find(n => {
+                        const nDate = new Date(n.created_at).toISOString().split('T')[0];
+                        return nDate === mDate || (m.weight && n.message && n.message.includes(m.weight + ' كجم'));
+                    }) || notifs[0];
+                    if (matchedNotif) {
+                        const match = (matchedNotif.message || '').match(/\[تقرير:\s*(https?:\/\/[^\]]+)\]/);
+                        if (match) inbodyUrl = match[1].trim();
+                        else if (matchedNotif.inbody_url) inbodyUrl = matchedNotif.inbody_url;
+                    }
+                }
+
+                const customSummary = (m.custom_fields && m.custom_fields.length > 0)
+                    ? m.custom_fields.map(cf => `<span class="badge" style="background:var(--surface-2);border:1px solid var(--border);color:var(--text-muted);margin:2px">${cf.name}: <b style="color:var(--text)">${cf.value}</b></span>`).join('')
+                    : '<span style="color:var(--text-dim)">-</span>';
+
+                const inbodyCell = inbodyUrl ? `
+                    <button type="button" class="btn btn-primary btn-sm" style="font-size:11px;padding:4px 10px;text-decoration:none;" onclick="openCoachInbodyModal('${escapeHtml(inbodyUrl)}')">
+                        <i class="ti ti-file-text"></i> عرض InBody
+                    </button>
+                ` : `<span style="color:var(--text-dim);font-size:11px">-</span>`;
+
+                return `
+                    <tr>
+                        <td style="text-align:right;font-weight:600">${new Date(m.measured_at).toLocaleDateString('ar-EG', { year: 'numeric', month: 'short', day: 'numeric' })}</td>
+                        <td><b style="color:var(--text)">${m.weight}</b></td>
+                        <td>${m.waist || '-'}</td>
+                        <td>${m.hips || '-'}</td>
+                        <td>${m.thighs || '-'}</td>
+                        <td style="text-align:right">${customSummary}</td>
+                        <td>${inbodyCell}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function openCoachAddMeasurementModal() {
+            document.getElementById('coachAddMeasForm').reset();
+            document.getElementById('coachCustomMeasContainer').innerHTML = '';
+            clearCoachInbodySelection();
+            openModal('addMeasurementModal');
+        }
+
+        function addCoachCustomMeasurementRow() {
+            const container = document.getElementById('coachCustomMeasContainer');
+            const row = document.createElement('div');
+            row.className = 'custom-meas-row';
+            row.style.display = 'flex';
+            row.style.gap = '8px';
+            row.style.marginBottom = '8px';
+            row.innerHTML = `
+                <input type="text" class="form-control coach-cust-name" placeholder="اسم المقاس (مثال: محيط السمانة)" style="flex:1">
+                <input type="text" class="form-control coach-cust-val" placeholder="القيمة (مثال: 36 سم)" style="flex:1">
+                <button type="button" class="pill-btn danger" onclick="this.parentElement.remove()" style="padding:6px 10px"><i class="ti ti-x"></i></button>
+            `;
+            container.appendChild(row);
+        }
+
+        async function handleCreateMeasurement(e) {
+            e.preventDefault();
+            const saveBtn = document.getElementById('coachSaveMeasBtn');
+            const originalText = saveBtn.innerHTML;
+
+            const customFields = [];
+            const rows = document.querySelectorAll('#coachCustomMeasContainer .custom-meas-row');
+            rows.forEach(r => {
+                const name = r.querySelector('.coach-cust-name').value.trim();
+                const val = r.querySelector('.coach-cust-val').value.trim();
+                if (name && val) customFields.push({ name, value: val });
+            });
+
+            let inbodyUrl = null;
+            if (coachSelectedInbodyFile && window.DriveUploader) {
+                try {
+                    saveBtn.disabled = true;
+                    saveBtn.innerHTML = 'جاري ضغط ورفع InBody... ⏳';
+                    const uploadRes = await DriveUploader.uploadInbody(
+                        coachSelectedInbodyFile,
+                        currentClient?.full_name || 'مشتركة',
+                        (msg) => { saveBtn.innerHTML = msg; }
+                    );
+                    if (uploadRes && uploadRes.url) {
+                        inbodyUrl = uploadRes.url;
+                    }
+                } catch (err) {
+                    console.warn('InBody upload warning:', err);
+                }
+            }
+
+            DB.addMeasurement(clientId, {
+                weight: document.getElementById('newMWeight').value,
+                waist: document.getElementById('newMWaist').value,
+                hips: document.getElementById('newMHips').value,
+                thighs: document.getElementById('newMThighs').value,
+                arms: document.getElementById('newMArms').value,
+                custom_fields: customFields,
+                inbody_url: inbodyUrl
+            });
+
+            saveBtn.disabled = false;
+            saveBtn.innerHTML = originalText;
+
+            closeModal('addMeasurementModal');
+            showToast('تمت إضافة القياس وتحديث تقرير InBody بنجاح! 🎉');
+            loadClientData();
+            renderMeasurementsManage();
+        }
+
+        // Checkins History
+        function renderCheckinsHistory() {
+            const checkins = DB.getCheckins(clientId);
+            const container = document.getElementById('checkinsHistoryContainer');
+
+            if (!checkins || checkins.length === 0) {
+                container.innerHTML = `<div class="section-card text-center text-muted" style="padding:40px;text-align:center">لم ترسل المشتركة أي تقرير متابعة أسبوعي بعد</div>`;
+                return;
+            }
+
+            container.innerHTML = checkins.map(ch => `
+                <div class="section-card" id="chk-card-${ch.id}" style="margin-bottom:14px;transition:all 0.35s ease">
+                    <div class="flex-between mb-8" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+                        <div>
+                            <b style="font-size:15px;color:var(--text)"><i class="ti ti-calendar-event" style="color:var(--accent-2);margin-left:4px"></i> تقرير أسبوع: ${ch.week_start}</b>
+                            <span style="color:var(--text-dim);font-size:11px;margin-right:10px">تم الإرسال: ${new Date(ch.created_at).toLocaleString('ar-EG')}</span>
+                        </div>
+                        <span class="badge on" style="font-size:12px;padding:4px 12px">معدل الالتزام: ${ch.adherence_score} / 10</span>
+                    </div>
+                    <div style="display:flex;gap:12px;font-size:13px;color:var(--text-muted);margin-bottom:10px;flex-wrap:wrap">
+                        <span style="background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:6px 12px">⚡ الطاقة: <b style="color:var(--text)">${ch.energy_level}/10</b></span>
+                        <span style="background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:6px 12px">😴 النوم: <b style="color:var(--text)">${ch.sleep_quality}/10</b></span>
+                        <span style="background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:6px 12px">🍔 الجوع: <b style="color:var(--text)">${ch.hunger_level}/10</b></span>
+                    </div>
+                    ${ch.notes ? `<div style="font-size:13px;margin-top:8px;line-height:1.6"><b style="color:var(--text)">رأي المشتركة ومشاعرها:</b> <span style="color:var(--text-muted)">${ch.notes}</span></div>` : ''}
+                    ${ch.challenges ? `<div style="font-size:13px;color:#FCA5A5;margin-top:6px;line-height:1.6"><b style="color:var(--danger)">التحديات والاستفسارات:</b> ${ch.challenges}</div>` : ''}
+                </div>
+            `).join('');
+        }
+
+        // Modal Helpers
+        function openModal(id) {
+            document.getElementById(id).classList.add('open');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('open');
+        }
+
+        function initProfilePage() {
+            loadClientData();
+            const urlParams = new URLSearchParams(window.location.search);
+            const initialTab = urlParams.get('tab');
+            if (initialTab) {
+                switchProfileTab(initialTab);
+                const checkinId = urlParams.get('checkinId');
+                if (checkinId) {
+                    setTimeout(() => {
+                        const targetEl = document.getElementById('chk-card-' + checkinId);
+                        if (targetEl) {
+                            targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            targetEl.style.boxShadow = '0 0 24px rgba(236, 30, 99, 0.6)';
+                            targetEl.style.borderColor = 'var(--accent-2)';
+                            setTimeout(() => { targetEl.style.boxShadow = ''; }, 3500);
+                        }
+                    }, 250);
+                }
+            }
+        }
+
+        window.addEventListener('supabase:sync', () => {
+            loadClientData();
+            const activeTab = document.querySelector('.tab-btn.active')?.id;
+            if (activeTab === 'tabBtnMeasurements') {
+                renderMeasurementsManage();
+            } else if (activeTab === 'tabBtnWorkouts') {
+                renderWorkoutsManage();
+            } else if (activeTab === 'tabBtnNutrition') {
+                renderMealsManage();
+            } else if (activeTab === 'tabBtnCheckins') {
+                renderCheckinsHistory();
+            }
+        });
+
+        if (DB.ready && typeof DB.ready.then === 'function') {
+            DB.ready.then(initProfilePage);
+        } else {
+            initProfilePage();
+        }
+    </script>
+</body>
+
+</html>

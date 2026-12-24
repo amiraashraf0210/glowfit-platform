@@ -1,4 +1,4 @@
-// C Nour Tamer - Unified Database & State Engine (db.js)
+// GlowFit - Unified Database & State Engine (db.js)
 // Hybrid Architecture: Cloud Supabase (PostgreSQL) + LocalStorage Fallback
 // Supports multi-level videos (Beginner, Intermediate, Advanced) with in-app embedding
 // Supports standard + custom measurements for both Coach and Client
@@ -14,8 +14,8 @@ const MOCK_DATA = {
             id: "coach-admin-id",
             username: "coach",
             password: "123",
-            full_name: "كابتن نور تامر",
-            email: "coach@nourfitness.com",
+            full_name: "كوتش GlowFit",
+            email: "coach@glowfit.app",
             phone: "01000000000",
             level: "Advanced",
             status: "admin",
@@ -218,7 +218,7 @@ const MOCK_DATA = {
                 "جدول تمارين نحت وشد القوام بمستويات تصاعدية",
                 "نظام غذائي متوازن محسوب السعرات والماكروز",
                 "متابعة قياسات أسبوعية",
-                "دعم واستشارات مع كابتن نور"
+                "دعم واستشارات مع فريق GlowFit"
             ],
             color: "#f28ab3",
             is_active: true,
@@ -237,7 +237,7 @@ const MOCK_DATA = {
                 "خطة تدريبية وتغذوية متجددة شهرياً",
                 "متابعة مستمرة لتقارير القياسات",
                 "تمارين منزلية أو جيم حسب رغبة العروس",
-                "استشارات مباشرة مع كابتن نور"
+                "استشارات مباشرة مع فريق GlowFit"
             ],
             color: "#ec6a9c",
             is_active: true,
@@ -275,7 +275,7 @@ const MOCK_DATA = {
                 "متابعة فردية خاصة ذات أولوية قصوى",
                 "تعديل مستمر على التمارين حسب التطور اليومي",
                 "خطة مكملات وفيتامينات شخصية متكاملة",
-                "تواصل مباشر مع كابتن نور تامر"
+                "تواصل مباشر مع كوتش GlowFit"
             ],
             color: "#e5b567",
             is_active: true,
@@ -287,7 +287,7 @@ const MOCK_DATA = {
 // Database Management Class
 class GymStore {
     constructor() {
-        this.storageKey = 'nour_gym_data_v4';
+        this.storageKey = 'glowfit_data_v1';
         this.currentUserKey = 'currentUser';
         this.supabase = null;
         this.isCloudActive = false;

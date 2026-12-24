@@ -1,5 +1,5 @@
 /**
- * C Nour Tamer - Embedded SVG Icon Engine
+ * GlowFit - Embedded SVG Icon Engine
  * Ensures 100% reliable icon rendering locally (file://), offline, and on any server.
  * Completely immune to CORS issues and CDN font-loading restrictions.
  */

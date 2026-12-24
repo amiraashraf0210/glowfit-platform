@@ -1,11 +1,11 @@
 /**
  * ==============================================================================
- * منصة كابتن نور تامر - C Nour Tamer
+ * منصة GlowFit — التدريب والتغذية النسائية
  * كود Google Apps Script لرفع تقارير InBody وصور المشتركات تلقائياً في Google Drive
  * ==============================================================================
  * 
  * خطوات التفعيل في دقيقتين فقط:
- * 1. افتحي الرابط: https://script.google.com وسجلي بحساب Google الخاص بكِ (كابتن نور).
+ * 1. افتحي الرابط: https://script.google.com وسجلي بحساب Google الخاص بكِ (فريق GlowFit).
  * 2. اضغطي على "New project" (مشروع جديد).
  * 3. امسحي الكود الموجود والصقي هذا الكود بالكامل مكانه.
  * 4. اضغطي على زر "Deploy" (نشر) بالأعلى واختر "New deployment" (نشر جديد).
@@ -16,7 +16,7 @@
  * 9. انسخي الرابط المعطى "Web app URL" وضعيه داخل ملف `supabase-config.js` في `GOOGLE_DRIVE_CONFIG.scriptUrl`.
  * 
  * مبروك! سيقوم هذا السكربت تلقائياً بإنشاء مجلد رئيسي باسم:
- * "C Nour Tamer - متابعات المشتركات و InBody"
+ * "GlowFit - متابعات المشتركات و InBody"
  * وداخله مجلد منفصل باسم كل مشتركة يتم حفظ تقاريرها بداخله تلقائياً.
  */
 
@@ -46,7 +46,7 @@ function doPost(e) {
     }
 
     // 1. البحث عن المجلد الرئيسي أو إنشائه في Google Drive
-    var rootFolderName = "C Nour Tamer - متابعات المشتركات و InBody";
+    var rootFolderName = "GlowFit - متابعات المشتركات و InBody";
     var rootFolders = DriveApp.getFoldersByName(rootFolderName);
     var rootFolder = rootFolders.hasNext() ? rootFolders.next() : DriveApp.createFolder(rootFolderName);
 
@@ -95,7 +95,7 @@ function doPost(e) {
 function doGet(e) {
   return jsonResponse({
     status: "ok",
-    message: "Google Drive Upload Webhook for C Nour Tamer is active and ready!"
+    message: "Google Drive Upload Webhook for GlowFit is active and ready!"
   });
 }
 

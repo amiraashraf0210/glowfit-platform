@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ملف المشتركة — لوحة الإدارة — C Nour Tamer</title>
+    <title>ملف المشتركة — لوحة الإدارة — GlowFit</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -1923,7 +1923,7 @@
         function shareCredentials() {
             if (!currentClient) return;
             const siteUrl = window.location.href.split('client-profile.html')[0] + 'login.html';
-            currentShareText = `أهلاً بكِ في تدريب كابتن نور تامر! 🏋️‍♀️✨\n\nبيانات دخولكِ الخاصة على المنصة:\n🔗 رابط المنصة:\n${siteUrl}\n\n👤 اسم المستخدم: ${currentClient.username}\n🔑 كلمة المرور: ${currentClient.password || '123'}\n\nجاهزون للبدء؟ 💪`;
+            currentShareText = `أهلاً بكِ في منصة GlowFit! 🏋️‍♀️✨\n\nبيانات دخولكِ الخاصة على المنصة:\n🔗 رابط المنصة:\n${siteUrl}\n\n👤 اسم المستخدم: ${currentClient.username}\n🔑 كلمة المرور: ${currentClient.password || '123'}\n\nجاهزون للبدء؟ 💪`;
             
             const shareBox = document.getElementById('shareCredsText');
             if (shareBox) shareBox.textContent = currentShareText;

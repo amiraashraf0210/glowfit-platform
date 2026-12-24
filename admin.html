@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>لوحة الإدارة والتحكم — C Nour Tamer</title>
+    <title>لوحة الإدارة والتحكم — GlowFit</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -2058,10 +2058,10 @@
     <header class="mobile-top-bar">
         <div class="mobile-brand">
             <div class="brand-avatar-box" style="width:38px;height:38px;background:linear-gradient(135deg,#c94f80,#f28ab3);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:14px;letter-spacing:0.5px;">
-                CN
+                GF
             </div>
             <div>
-                <h3 style="font-size:13px;font-weight:700;color:var(--text);margin:0;line-height:1.2">كابتن نور تامر</h3>
+                <h3 style="font-size:13px;font-weight:700;color:var(--text);margin:0;line-height:1.2">كوتش GlowFit</h3>
                 <p style="font-size:11px;color:var(--text-muted);margin:2px 0 0 0">لوحة الإدارة والتحكم</p>
             </div>
         </div>
@@ -2080,10 +2080,10 @@
         <aside class="sidebar">
             <div class="sidebar-brand">
                 <div class="brand-avatar-box" style="background:linear-gradient(135deg,#c94f80,#f28ab3);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:16px;letter-spacing:0.5px;">
-                    CN
+                    GF
                 </div>
                 <div style="flex:1">
-                    <h3>كابتن نور تامر</h3>
+                    <h3>كوتش GlowFit</h3>
                     <p>لوحة الإدارة والتحكم</p>
                 </div>
                 <button type="button" class="sidebar-close-mobile" onclick="closeMobileSidebar()" aria-label="إغلاق القائمة">&times;</button>
@@ -2125,7 +2125,7 @@
                 <div class="today-hero-banner">
                     <div class="today-hero-content">
                         <div class="today-eyebrow"><span class="live-pulse-dot"></span> لوحة القيادة والمتابعة اليومية</div>
-                        <h1 class="today-greeting">أهلاً كابتن نور 👋</h1>
+                        <h1 class="today-greeting">أهلاً فريق GlowFit 👋</h1>
                         <p class="today-sub" id="todayOverviewSubtitle">جاري تحميل تقارير المتابعة...</p>
                     </div>
                     <div class="today-hero-actions">
@@ -2770,7 +2770,7 @@
 
                     <div class="form-group">
                         <label>مميزات الباقة (اكتبي كل ميزة في سطر منفصل) *</label>
-                        <textarea id="pkgFeatures" class="form-control" rows="4" placeholder="جدول تمارين نحت وشد القوام بمستويات تصاعدية&#10;نظام غذائي متوازن محسوب السعرات والماكروز&#10;متابعة قياسات وصور InBody أسبوعية&#10;استشارات وتواصل مباشر مع كابتن نور" required></textarea>
+                        <textarea id="pkgFeatures" class="form-control" rows="4" placeholder="جدول تمارين نحت وشد القوام بمستويات تصاعدية&#10;نظام غذائي متوازن محسوب السعرات والماكروز&#10;متابعة قياسات وصور InBody أسبوعية&#10;استشارات وتواصل مباشر مع فريق GlowFit" required></textarea>
                     </div>
 
                     <div class="form-group">
@@ -3107,7 +3107,7 @@
                 if (pendingCheckins.length > 0) {
                     sub.innerHTML = `لديكِ <b style="color:var(--accent-2);">${toArabicDigits(pendingCheckins.length)} تقارير متابعة جديدة</b> بانتظار المراجعة والرد اليوم`;
                 } else {
-                    sub.textContent = 'كافة تقارير المتابعة مراجعة بالكامل. يوم موفق ومثمر كابتن نور! 👑';
+                    sub.textContent = 'كافة تقارير المتابعة مراجعة بالكامل. يوم موفق ومثمر فريق GlowFit! 👑';
                 }
             }
 
@@ -3795,7 +3795,7 @@
 
             closeModal('addClientModal');
 
-            currentShareText = `أهلاً بكِ في تدريب كابتن نور تامر! 🏋️‍♀️✨\n\nتم إنشاء حسابكِ الخاص لمتابعة خطتك الرياضية والغذائية:\n🔗 رابط المنصة: ${window.location.origin}/login.html\n👤 اسم المستخدم: ${username}\n🔑 كلمة المرور: ${password}\n\nنتمنى لكِ رحلة موفقة في تحقيق هدفكِ! 🔥`;
+            currentShareText = `أهلاً بكِ في منصة GlowFit! 🏋️‍♀️✨\n\nتم إنشاء حسابكِ الخاص لمتابعة خطتك الرياضية والغذائية:\n🔗 رابط المنصة: ${window.location.origin}/login.html\n👤 اسم المستخدم: ${username}\n🔑 كلمة المرور: ${password}\n\nنتمنى لكِ رحلة موفقة في تحقيق هدفكِ! 🔥`;
             document.getElementById('shareCredsText').textContent = currentShareText;
             openModal('shareCredsModal');
 
@@ -3807,7 +3807,7 @@
             const client = DB.getClient(clientId);
             if (!client) return;
 
-            currentShareText = `أهلاً بكِ في تدريب كابتن نور تامر! 🏋️‍♀️✨\n\nبيانات حسابكِ الخاص على المنصة:\n🔗 رابط المنصة: ${window.location.origin}/login.html\n👤 اسم المستخدم: ${client.username}\n🔑 كلمة المرور: ${client.password || '123'}\n\nجاهزون للبدء؟ 💪`;
+            currentShareText = `أهلاً بكِ في منصة GlowFit! 🏋️‍♀️✨\n\nبيانات حسابكِ الخاص على المنصة:\n🔗 رابط المنصة: ${window.location.origin}/login.html\n👤 اسم المستخدم: ${client.username}\n🔑 كلمة المرور: ${client.password || '123'}\n\nجاهزون للبدء؟ 💪`;
             document.getElementById('shareCredsText').textContent = currentShareText;
             openModal('shareCredsModal');
         }
@@ -4103,7 +4103,7 @@
                         </div>
                     </div>
 
-                    <p class="package-desc">${pkg.description || 'خطة تدريب وتغذية متكاملة تحت إشراف كابتن نور تامر.'}</p>
+                    <p class="package-desc">${pkg.description || 'خطة تدريب وتغذية متكاملة تحت إشراف كوتش GlowFit.'}</p>
 
                     <ul class="package-features-list">
                         ${featuresList.map(feat => `
@@ -4157,7 +4157,7 @@
             document.getElementById('pkgDurationMonths').value = '1';
             document.getElementById('pkgDurationDays').value = '30';
             document.getElementById('pkgDesc').value = '';
-            document.getElementById('pkgFeatures').value = 'جدول تمارين نحت وشد القوام بمستويات تصاعدية\nنظام غذائي متوازن محسوب السعرات والماكروز\nمتابعة قياسات وصور InBody أسبوعية\nاستشارات وتواصل مباشر مع كابتن نور';
+            document.getElementById('pkgFeatures').value = 'جدول تمارين نحت وشد القوام بمستويات تصاعدية\nنظام غذائي متوازن محسوب السعرات والماكروز\nمتابعة قياسات وصور InBody أسبوعية\nاستشارات وتواصل مباشر مع فريق GlowFit';
             document.getElementById('pkgColor').value = '#ec6a9c';
             document.getElementById('pkgSubmitBtn').textContent = 'حفظ الباقة 🎉';
             openModal('packageModal');
